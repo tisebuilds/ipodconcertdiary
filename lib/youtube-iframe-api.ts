@@ -2,6 +2,11 @@ const IFRAME_API_SRC = "https://www.youtube.com/iframe_api";
 
 let loadPromise: Promise<void> | null = null;
 
+/** Kick off API load during a user gesture (shuffle / song tap). */
+export function primeYoutubeIframeAPI(): void {
+  void ensureYoutubeIframeAPI();
+}
+
 /** Loads the YouTube IFrame API once; safe to call from multiple components. */
 export function ensureYoutubeIframeAPI(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();

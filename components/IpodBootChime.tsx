@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { tryPlayBootChime } from "@/lib/ipod-sfx";
+import { primeYoutubeIframeAPI } from "@/lib/youtube-iframe-api";
 
 /**
  * Plays a one-time boot chime after the first user gesture (autoplay policy).
@@ -15,6 +16,7 @@ export function IpodBootChime() {
       if (playedRef.current) return;
       playedRef.current = true;
       tryPlayBootChime();
+      primeYoutubeIframeAPI();
       window.removeEventListener("pointerdown", onFirstGesture);
       window.removeEventListener("keydown", onFirstGesture);
     };

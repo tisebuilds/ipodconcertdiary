@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ProgressBar } from "@/components/ProgressBar";
 import { AudioMuteButton } from "@/components/AudioMuteButton";
-import { ConcertYoutubePlayer } from "@/components/ConcertYoutubePlayer";
 import { useIpod } from "@/components/IpodContext";
 import { concertPhotoSrc, parseYoutubeVideoId } from "@/lib/concert-utils";
 
@@ -24,13 +23,11 @@ export function NowPlayingView() {
     durationMs,
     progress,
     playPause,
-    advanceNowPlayingTrack,
+    youtubeProgress,
   } = useIpod();
 
   const photoSrc = concertPhotoSrc(currentConcert?.photo ?? null);
   const [artBroken, setArtBroken] = useState(false);
-  const [ytTimes, setYtTimes] = useState({ elapsedMs: 0, durationMs: 0 });
-
   const ytId = currentConcert
     ? parseYoutubeVideoId(currentConcert.youtubeVideoId)
     : null;
@@ -38,21 +35,6 @@ export function NowPlayingView() {
   useEffect(() => {
     setArtBroken(false);
   }, [currentConcert?.id, photoSrc]);
-
-  useEffect(() => {
-    setYtTimes({ elapsedMs: 0, durationMs: 0 });
-  }, [currentConcert?.id, ytId]);
-
-  const onYoutubeEnded = useCallback(() => {
-    advanceNowPlayingTrack();
-  }, [advanceNowPlayingTrack]);
-
-  const onYoutubeProgress = useCallback(
-    (eMs: number, dMs: number) => {
-      setYtTimes({ elapsedMs: eMs, durationMs: dMs });
-    },
-    [],
-  );
 
   if (!currentConcert) {
     return (
@@ -65,12 +47,12 @@ export function NowPlayingView() {
   const { artist, highlightSong, emoji, bg } = currentConcert;
   const showArt = Boolean(photoSrc) && !artBroken;
 
-  const useYtProgress = Boolean(ytId && ytTimes.durationMs > 0);
+  const useYtProgress = Boolean(ytId && youtubeProgress.durationMs > 0);
   const progressForBar = useYtProgress
-    ? Math.min(1, ytTimes.elapsedMs / ytTimes.durationMs)
+    ? Math.min(1, youtubeProgress.elapsedMs / youtubeProgress.durationMs)
     : progress;
-  const elapsedForBar = useYtProgress ? ytTimes.elapsedMs : elapsedMs;
-  const durationForBar = useYtProgress ? ytTimes.durationMs : durationMs;
+  const elapsedForBar = useYtProgress ? youtubeProgress.elapsedMs : elapsedMs;
+  const durationForBar = useYtProgress ? youtubeProgress.durationMs : durationMs;
 
   const tapClass =
     "cursor-pointer border-0 bg-transparent p-0 text-left font-inherit text-inherit transition-colors duration-150 ease-out hover:bg-white/[0.04] active:bg-white/[0.07]";
@@ -131,15 +113,6 @@ export function NowPlayingView() {
             )}
           </div>
         </button>
-
-        {ytId ? (
-          <ConcertYoutubePlayer
-            videoId={ytId}
-            isPlaying={isPlaying}
-            onEnded={onYoutubeEnded}
-            onProgress={onYoutubeProgress}
-          />
-        ) : null}
 
         <button
           type="button"

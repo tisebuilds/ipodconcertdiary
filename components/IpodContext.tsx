@@ -23,6 +23,8 @@ import {
   playScrollTick,
   playSelectTick,
 } from "@/lib/ipod-sfx";
+import { primeYoutubeIframeAPI } from "@/lib/youtube-iframe-api";
+import { IpodYoutubePlayback } from "@/components/IpodYoutubePlayback";
 
 export type IpodView = "menu" | "list" | "nowPlaying";
 
@@ -51,6 +53,8 @@ interface IpodContextValue {
   elapsedMs: number;
   durationMs: number;
   progress: number;
+  youtubeProgress: { elapsedMs: number; durationMs: number };
+  setYoutubeProgress: (p: { elapsedMs: number; durationMs: number }) => void;
   menuButton: () => void;
   scrollUp: () => void;
   scrollDown: () => void;
@@ -78,6 +82,16 @@ export function IpodProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [durationMs, setDurationMs] = useState(() => randomTrackDurationMs());
+  const [youtubeHostActive, setYoutubeHostActive] = useState(false);
+  const [youtubeProgress, setYoutubeProgress] = useState({
+    elapsedMs: 0,
+    durationMs: 0,
+  });
+
+  const primeYoutubePlayback = useCallback(() => {
+    setYoutubeHostActive(true);
+    primeYoutubeIframeAPI();
+  }, []);
 
   const currentList = useMemo(
     () => getConcertsForYear(concerts, yearFilter),
@@ -158,12 +172,15 @@ export function IpodProvider({ children }: { children: ReactNode }) {
     } else if (view === "nowPlaying" && currentList.length > 0) {
       const next = (nowIndex - 1 + currentList.length) % currentList.length;
       if (next !== nowIndex) playScrollTick();
+      if (parseYoutubeVideoId(currentList[next]?.youtubeVideoId)) {
+        primeYoutubePlayback();
+      }
       setNowIndex(next);
       setListIndex(next);
       resetPlaybackForConcert();
       setIsPlaying(true);
     }
-  }, [view, currentList.length, nowIndex, resetPlaybackForConcert]);
+  }, [view, currentList, nowIndex, resetPlaybackForConcert, primeYoutubePlayback]);
 
   const scrollDown = useCallback(() => {
     if (view === "menu") {
@@ -181,17 +198,21 @@ export function IpodProvider({ children }: { children: ReactNode }) {
     } else if (view === "nowPlaying" && currentList.length > 0) {
       const next = (nowIndex + 1) % currentList.length;
       if (next !== nowIndex) playScrollTick();
+      if (parseYoutubeVideoId(currentList[next]?.youtubeVideoId)) {
+        primeYoutubePlayback();
+      }
       setNowIndex(next);
       setListIndex(next);
       resetPlaybackForConcert();
       setIsPlaying(true);
     }
-  }, [view, currentList.length, nowIndex, resetPlaybackForConcert]);
+  }, [view, currentList, nowIndex, resetPlaybackForConcert, primeYoutubePlayback]);
 
   const activateShuffle = useCallback(() => {
     const allShows = getConcertsForYear(concerts, "all");
     if (allShows.length === 0) return;
     playSelectTick();
+    primeYoutubePlayback();
     const idx = randomConcertIndex(allShows.length);
     goForward(() => {
       setMenuIndex(SHUFFLE_MENU_INDEX);
@@ -202,7 +223,7 @@ export function IpodProvider({ children }: { children: ReactNode }) {
       resetPlaybackForConcert();
       setIsPlaying(true);
     });
-  }, [goForward, resetPlaybackForConcert]);
+  }, [goForward, resetPlaybackForConcert, primeYoutubePlayback]);
 
   const center = useCallback(() => {
     if (view === "menu") {
@@ -220,6 +241,7 @@ export function IpodProvider({ children }: { children: ReactNode }) {
     } else if (view === "list") {
       if (currentList.length === 0) return;
       playSelectTick();
+      primeYoutubePlayback();
       goForward(() => {
         setNowIndex(listIndex);
         setView("nowPlaying");
@@ -238,6 +260,7 @@ export function IpodProvider({ children }: { children: ReactNode }) {
     resetPlaybackForConcert,
     playPause,
     activateShuffle,
+    primeYoutubePlayback,
   ]);
 
   const menuRowActivate = useCallback(
@@ -264,6 +287,7 @@ export function IpodProvider({ children }: { children: ReactNode }) {
       if (view !== "list" || currentList.length === 0) return;
       if (index < 0 || index >= currentList.length) return;
       playSelectTick();
+      primeYoutubePlayback();
       goForward(() => {
         setListIndex(index);
         setNowIndex(index);
@@ -272,7 +296,7 @@ export function IpodProvider({ children }: { children: ReactNode }) {
         setIsPlaying(true);
       });
     },
-    [view, currentList.length, goForward, resetPlaybackForConcert],
+    [view, currentList.length, goForward, resetPlaybackForConcert, primeYoutubePlayback],
   );
 
   useEffect(() => {
@@ -319,6 +343,8 @@ export function IpodProvider({ children }: { children: ReactNode }) {
     elapsedMs,
     durationMs,
     progress,
+    youtubeProgress,
+    setYoutubeProgress,
     menuButton,
     scrollUp,
     scrollDown,
@@ -330,7 +356,10 @@ export function IpodProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <IpodContext.Provider value={value}>{children}</IpodContext.Provider>
+    <IpodContext.Provider value={value}>
+      {children}
+      {youtubeHostActive ? <IpodYoutubePlayback /> : null}
+    </IpodContext.Provider>
   );
 }
 

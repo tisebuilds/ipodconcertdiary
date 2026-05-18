@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ensureYoutubeIframeAPI } from "@/lib/youtube-iframe-api";
 
 const PLAYER_STATE = {
@@ -15,6 +15,7 @@ type YTPlayerLike = {
   playVideo: () => void;
   pauseVideo: () => void;
   destroy: () => void;
+  loadVideoById: (videoId: string, startSeconds?: number) => void;
   getDuration: () => number;
   getCurrentTime: () => number;
 };
@@ -49,7 +50,24 @@ export function ConcertYoutubePlayer({
   const reactId = useId().replace(/:/g, "");
   const containerId = `yt-player-${reactId}`;
   const playerRef = useRef<YTPlayerLike | null>(null);
+  const isPlayingRef = useRef(isPlaying);
+  const loadedVideoIdRef = useRef<string | null>(null);
+  const onEndedRef = useRef(onEnded);
   const [apiReady, setApiReady] = useState(false);
+
+  isPlayingRef.current = isPlaying;
+  onEndedRef.current = onEnded;
+
+  const syncPlayState = useCallback(() => {
+    const p = playerRef.current;
+    if (!p) return;
+    try {
+      if (isPlayingRef.current) p.playVideo();
+      else p.pauseVideo();
+    } catch {
+      /* noop */
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +86,7 @@ export function ConcertYoutubePlayer({
         width: "200",
         height: "113",
         playerVars: {
+          autoplay: isPlayingRef.current ? 1 : 0,
           playsinline: 1,
           controls: 0,
           fs: 0,
@@ -79,10 +98,12 @@ export function ConcertYoutubePlayer({
           onReady: (e) => {
             if (cancelled) return;
             playerRef.current = e.target;
+            loadedVideoIdRef.current = videoId;
             setApiReady(true);
+            syncPlayState();
           },
           onStateChange: (e) => {
-            if (e.data === PLAYER_STATE.ENDED) onEnded();
+            if (e.data === PLAYER_STATE.ENDED) onEndedRef.current();
           },
         },
       });
@@ -92,25 +113,37 @@ export function ConcertYoutubePlayer({
       cancelled = true;
       setApiReady(false);
       playerRef.current = null;
+      loadedVideoIdRef.current = null;
       try {
         player?.destroy();
       } catch {
         /* noop */
       }
     };
-  }, [videoId, onEnded, containerId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- single iframe instance per mount
+  }, [containerId, syncPlayState]);
 
   useEffect(() => {
     if (!apiReady) return;
     const p = playerRef.current;
     if (!p) return;
+    if (loadedVideoIdRef.current === videoId) {
+      syncPlayState();
+      return;
+    }
     try {
-      if (isPlaying) p.playVideo();
-      else p.pauseVideo();
+      p.loadVideoById(videoId);
+      loadedVideoIdRef.current = videoId;
+      syncPlayState();
     } catch {
       /* noop */
     }
-  }, [isPlaying, apiReady]);
+  }, [videoId, apiReady, syncPlayState]);
+
+  useEffect(() => {
+    if (!apiReady) return;
+    syncPlayState();
+  }, [isPlaying, apiReady, syncPlayState]);
 
   useEffect(() => {
     if (!isPlaying || !onProgress) return;
@@ -130,10 +163,10 @@ export function ConcertYoutubePlayer({
     return () => window.clearInterval(id);
   }, [isPlaying, onProgress]);
 
-  /* Player stays in DOM for IFrame API playback; video is not shown (audio-only UX). */
+  /* Near-viewport (not far off-screen) so mobile WebKit allows programmatic play. */
   return (
     <div
-      className="pointer-events-none fixed left-[-9999px] top-0 -z-10 opacity-0"
+      className="pointer-events-none fixed left-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
       aria-hidden
     >
       <div id={containerId} className="h-[113px] w-[200px]" />
