@@ -309,24 +309,23 @@ export function IpodShell() {
               aria-hidden={!flipped}
             >
               <div className="ipod-sheen-back" aria-hidden />
-              {/* 5th gen Nano: video camera + mic in bottom-left (vertical pill, matches device reference) */}
-              {/* Rotated -90deg: local -x is screen down, local +y is screen right. */}
+              {/* Single camera with the mic below it, top left. */}
               <div
-                className="pointer-events-none absolute bottom-[91.5px] left-[8px] z-10 flex h-[26px] w-[54px] origin-center -rotate-90 items-center justify-between rounded-full pl-[2px] pr-[8px]"
+                className="ipod-back-camera pointer-events-none absolute left-[22px] top-[22px] z-10 flex h-[59px] w-[29px] flex-col items-center justify-between rounded-full pb-[11.5px] pt-[3px]"
                 style={{
                   background:
-                    "linear-gradient(225deg, #f0aad9 0%, #e398cb 55%, #d487bb 100%)",
+                    "linear-gradient(135deg, #f0aad9 0%, #e398cb 55%, #d487bb 100%)",
                   boxShadow: [
-                    "inset -1.5px 1px 2.5px rgba(255,234,247,0.9)",
-                    "inset 2px -1.5px 3.5px rgba(141,74,117,0.45)",
-                    "-1px 0.75px 2px rgba(141,74,117,0.45)",
-                    "-3.5px 2.5px 7px rgba(110,25,80,0.3)",
+                    "inset 1px 1.5px 2.5px rgba(255,234,247,0.9)",
+                    "inset -1.5px -2px 3.5px rgba(141,74,117,0.45)",
+                    "0.75px 1px 2px rgba(141,74,117,0.45)",
+                    "2.5px 3.5px 7px rgba(110,25,80,0.3)",
                   ].join(", "),
                 }}
                 aria-hidden
               >
                 <span
-                  className="flex h-[22px] w-[22px] shrink-0 rotate-90 items-center justify-center rounded-full"
+                  className="flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-full"
                   style={{
                     background:
                       "conic-gradient(from 200deg, #fbd5ee, #f3aadb 20%, #ffeaf7 35%, #e294c8 55%, #b86d9c 75%, #e294c8 90%, #fbd5ee)",
@@ -339,37 +338,37 @@ export function IpodShell() {
                   }}
                 >
                   <span
-                    className="flex h-[19px] w-[19px] items-center justify-center rounded-full"
+                    className="flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#0f0f12]"
                     style={{
-                      background: [
-                        "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.1), transparent 45%)",
-                        "radial-gradient(circle closest-side, #0a0a0f 0 20%, #43455a 22.5%, #0b0b10 26% 31%, #30313c 34%, #18181d 38% 60%, #2a2a31 64%, #0f0f12 68% 90%, #030304 94% 100%)",
-                      ].join(", "),
                       boxShadow: [
-                        "inset 0.75px 0.75px 1.5px rgba(0,0,0,0.9)",
+                        "inset 0 0 1.5px #030304",
                         "0 0 0 0.5px rgba(70,14,50,0.7)",
                       ].join(", "),
                     }}
                   >
                     <span
-                      className="h-[3.5px] w-[3.5px] rounded-full"
-                      style={{
-                        background:
-                          "radial-gradient(circle at 38% 36%, #a9b8ff 0 12%, #3b4270 26%, #12131d 62%)",
-                        boxShadow: "0 0 0 0.4px #050507",
-                      }}
-                    />
+                      className="flex h-[7px] w-[7px] items-center justify-center rounded-full bg-[#12131d]"
+                      style={{ boxShadow: "0 0 0 0.75px #30313c" }}
+                    >
+                      <span
+                        className="h-[2px] w-[2px] rounded-full"
+                        style={{
+                          background:
+                            "radial-gradient(circle closest-side, #a9b8ff 0 45%, #3b4270 100%)",
+                        }}
+                      />
+                    </span>
                   </span>
                 </span>
                 <span
-                  className="h-[2.5px] w-[2.5px] rounded-full bg-[#8d4a75]"
-                  style={{ boxShadow: "-0.5px 0.5px 0.5px rgba(255,230,245,0.7)" }}
+                  className="h-[3px] w-[3px] rounded-full bg-[#8d4a75]"
+                  style={{ boxShadow: "0.5px 0.5px 0.5px rgba(255,230,245,0.7)" }}
                 />
               </div>
 
-              <TiseLogo className="ipod-back-logo absolute left-1/2 top-1/2 h-[61px] w-[160px] -translate-x-1/2 -translate-y-1/2" />
+              <TiseLogo className="ipod-back-logo absolute left-1/2 top-[148px] h-[132px] w-[194px] -translate-x-1/2" />
               {SHOW_BACK_TITLE && (
-                <div className="ipod-back-etched-title absolute inset-x-6 top-[calc(50%+43px)] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
+                <div className="ipod-back-etched-title absolute inset-x-6 top-[292px] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
                   <p className="leading-none">iPod</p>
                   <p className="mt-1.5 leading-tight">Concert Diary</p>
                 </div>
