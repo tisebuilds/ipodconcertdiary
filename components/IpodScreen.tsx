@@ -46,10 +46,10 @@ export function IpodScreen({ className, embedded = false }: IpodScreenProps) {
   return (
     <div
       className={cn(
-        "relative flex min-h-0 flex-col overflow-hidden bg-black",
+        "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
         embedded
           ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
-          : "rounded-[4px] border border-[#222]",
+          : "rounded-[14px] border border-white/[0.06]",
         className,
       )}
     >
@@ -71,38 +71,19 @@ export function IpodScreen({ className, embedded = false }: IpodScreenProps) {
           </motion.div>
         </AnimatePresence>
       </div>
-      {/* LCD scan lines: static horizontal bands (under glass highlight) */}
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 z-[1]",
-          embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[4px]",
-        )}
-        style={{
-          background: `repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 2px,
-            rgba(0, 0, 0, 0.045) 2px,
-            rgba(0, 0, 0, 0.045) 3px
-          )`,
-        }}
-        aria-hidden
-      />
-      {/* Glass cover: diagonal highlight like physical LCD stack */}
       <div
         className={cn(
           "pointer-events-none absolute inset-0 z-[2]",
-          embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[4px]",
+          embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[14px]",
         )}
         style={{
           background: `linear-gradient(
             128deg,
-            rgba(255, 255, 255, 0.5) 0%,
-            rgba(255, 255, 255, 0.16) 22%,
-            rgba(255, 255, 255, 0.05) 36%,
-            transparent 52%
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.04) 20%,
+            transparent 46%
           )`,
-          boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.04)",
+          boxShadow: "inset 0 0 18px rgba(0, 0, 0, 0.35)",
         }}
         aria-hidden
       />

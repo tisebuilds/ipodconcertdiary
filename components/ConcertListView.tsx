@@ -18,14 +18,14 @@ function ListRowArt({ concert }: { concert: Concert }) {
 
   if (!src || broken) {
     return (
-      <span className="shrink-0 text-[13px] leading-none max-[399px]:text-[16px]">
+      <span className="shrink-0 text-[13px] leading-none">
         {concert.emoji}
       </span>
     );
   }
 
   return (
-    <span className="relative h-[22px] w-[22px] shrink-0 overflow-hidden rounded-[3px] border border-black/15 bg-black/10 max-[399px]:h-[30px] max-[399px]:w-[30px]">
+    <span className="relative h-[22px] w-[22px] shrink-0 overflow-hidden rounded-[3px] border border-white/15 bg-white/10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         key={`${concert.id}:${src}`}
@@ -33,7 +33,7 @@ function ListRowArt({ concert }: { concert: Concert }) {
         alt={concert.artist}
         width={30}
         height={30}
-        className="h-[22px] w-[22px] max-[399px]:h-[30px] max-[399px]:w-[30px] object-cover"
+        className="h-[22px] w-[22px] object-cover"
         loading="lazy"
         decoding="async"
         onError={() => setBroken(true)}
@@ -49,16 +49,16 @@ export function ConcertListView() {
     yearFilter === "all" ? "All Concerts" : String(yearFilter);
 
   return (
-    <div className="flex h-full flex-col bg-[#F5F7FA] text-[#111]">
-      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-[#2a2a2a] bg-gradient-to-b from-[#D1D7E2] to-[#BCC5D3] px-2 py-[5px] text-[11px] font-bold leading-none text-black">
+    <div className="flex h-full flex-col bg-black text-white">
+      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 px-2 py-[6px] text-[11px] font-semibold leading-none text-white">
         <span className="flex justify-start">
-          <AudioMuteButton />
+          <AudioMuteButton variant="dark" />
         </span>
         <span className="truncate text-center tracking-tight">
           {title}
         </span>
         <span className="flex justify-end">
-          <BatteryIcon className="text-[#1E8E3E]" />
+          <BatteryIcon className="text-white/80" />
         </span>
       </div>
       <div className="ipod-screen-scroll relative min-h-0 flex-1">
@@ -69,19 +69,19 @@ export function ConcertListView() {
               key={c.id}
               type="button"
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between gap-1 border-b border-black/[0.07] px-2.5 py-1.5 text-left font-inherit transition-[background,filter,box-shadow] duration-150 ease-out max-[399px]:min-h-[48px] max-[399px]:py-2.5 max-[399px]:gap-1.5",
+                "flex w-full cursor-pointer items-center justify-between gap-1 border-b border-white/[0.06] px-2.5 py-1.5 text-left font-inherit transition-[background,color] duration-150 ease-out",
                 selected
-                  ? "bg-gradient-to-b from-[#4B89D6] to-[#245DB3] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_0_0_1px_rgba(255,255,255,0.12),0_2px_10px_rgba(36,93,179,0.28)] hover:brightness-[1.03] active:brightness-[0.97]"
-                  : "bg-transparent shadow-none hover:bg-black/[0.04] active:bg-black/[0.07]",
+                  ? "bg-white text-black"
+                  : "bg-transparent text-white hover:bg-white/[0.06] active:bg-white/[0.1]",
               )}
               onClick={() => listRowActivate(i)}
             >
-              <span className="flex min-w-0 items-center gap-1.5 max-[399px]:gap-2">
+              <span className="flex min-w-0 items-center gap-1.5">
                 <ListRowArt concert={c} />
                 <span
                   className={cn(
-                    "truncate text-[12px] font-bold leading-tight tracking-tight",
-                    selected ? "text-white" : "text-[#111]",
+                    "truncate text-[12px] font-semibold leading-tight tracking-tight",
+                    selected ? "text-black" : "text-white",
                   )}
                 >
                   {c.artist}
@@ -89,8 +89,8 @@ export function ConcertListView() {
               </span>
               <span
                 className={cn(
-                  "shrink-0 text-[10px] font-bold tabular-nums",
-                  selected ? "text-white/90" : "text-[#111]/75",
+                  "shrink-0 text-[10px] font-semibold tabular-nums",
+                  selected ? "text-black/70" : "text-white/55",
                 )}
               >
                 {formatShortDate(c.date)}
