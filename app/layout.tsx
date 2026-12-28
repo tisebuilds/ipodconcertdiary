@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import {
+  MOBILE_MEDIA_QUERY,
+  MOBILE_SURFACE_COLOR,
+} from "@/lib/mobile-screen-frame";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,7 +13,10 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: MOBILE_MEDIA_QUERY, color: MOBILE_SURFACE_COLOR },
+    { color: "#ffffff" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

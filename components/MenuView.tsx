@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { cn } from "@/lib/cn";
+import { useFollowSelection } from "@/lib/use-follow-selection";
 import { concerts } from "@/data/concerts";
 import { countForYear, MENU_YEARS } from "@/lib/concert-utils";
 import { AudioMuteButton } from "@/components/AudioMuteButton";
@@ -26,6 +28,8 @@ function ShuffleIcon({ className }: { className?: string }) {
 
 export function MenuView() {
   const { menuIndex, menuRowActivate } = useIpod();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useFollowSelection(scrollRef, menuIndex);
 
   const rows: { label: string; count: number | null }[] = [
     { label: "All Concerts", count: countForYear(concerts, "all") },
@@ -38,7 +42,7 @@ export function MenuView() {
 
   return (
     <div className="flex h-full flex-col bg-black text-white">
-      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 px-2 py-[6px] text-[11px] font-semibold leading-none text-white">
+      <div className="ipod-status-bar grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 px-2 py-[6px] text-[11px] font-semibold leading-none text-white">
         <span className="flex justify-start">
           <AudioMuteButton variant="dark" />
         </span>
@@ -49,7 +53,7 @@ export function MenuView() {
           <BatteryIcon className="text-white/80" />
         </span>
       </div>
-      <div className="ipod-screen-scroll min-h-0 flex-1">
+      <div ref={scrollRef} className="ipod-screen-scroll min-h-0 flex-1">
         {rows.map((row, i) => {
           const selected = i === menuIndex;
           return (
@@ -57,28 +61,28 @@ export function MenuView() {
               key={row.label === "Shuffle" ? "shuffle" : row.label}
               type="button"
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between border-b border-white/[0.06] px-2.5 py-1.5 text-left font-inherit transition-[background,color] duration-150 ease-out",
+                "ipod-row flex w-full cursor-pointer items-center justify-between border-b border-white/[0.06] px-2.5 py-1.5 text-left font-inherit transition-[background,color] duration-150 ease-out",
                 selected
                   ? "bg-white text-black"
                   : "bg-transparent text-white hover:bg-white/[0.06] active:bg-white/[0.1]",
               )}
               onClick={() => menuRowActivate(i)}
             >
-              <span className="text-[12px] font-semibold leading-tight tracking-tight">
+              <span className="ipod-row-label text-[12px] font-semibold leading-tight tracking-tight">
                 {row.label}
               </span>
               <span
                 className={cn(
-                  "flex items-center gap-1 text-[11px] font-semibold tabular-nums",
+                  "ipod-row-meta flex items-center gap-1 text-[11px] font-semibold tabular-nums",
                   selected ? "text-black" : "text-white/70",
                 )}
               >
                 {row.label === "Shuffle" ? (
-                  <ShuffleIcon className="shrink-0" />
+                  <ShuffleIcon className="ipod-shuffle-icon shrink-0" />
                 ) : row.count !== null ? (
                   <>
                     {row.count}
-                    <span className="text-[12px] font-normal leading-none">
+                    <span className="ipod-row-chevron text-[12px] font-normal leading-none">
                       &gt;
                     </span>
                   </>
