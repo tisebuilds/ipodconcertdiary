@@ -28,6 +28,9 @@ const HALF_THICKNESS = IPOD_THICKNESS_PX / 2;
 /** Face-on rest. Pointer tilt is temporary and returns here on leave. */
 const REST_TILT = { x: 0, y: 0 };
 
+// Set to true to show the "iPod Concert Diary" title beneath the back logo.
+const SHOW_BACK_TITLE = false;
+
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")`;
 
 const shellBackStyle: CSSProperties = {
@@ -309,58 +312,68 @@ export function IpodShell() {
               {/* 5th gen Nano: video camera + mic in bottom-left (vertical pill, matches device reference) */}
               {/* Rotated -90deg: local -x is screen down, local +y is screen right. */}
               <div
-                className="pointer-events-none absolute bottom-[91.5px] left-[8px] z-10 flex h-[26px] w-[54px] origin-center -rotate-90 items-center justify-between rounded-full pl-[3px] pr-[9px]"
+                className="pointer-events-none absolute bottom-[91.5px] left-[8px] z-10 flex h-[26px] w-[54px] origin-center -rotate-90 items-center justify-between rounded-full pl-[2px] pr-[8px]"
                 style={{
                   background:
-                    "linear-gradient(225deg, #e887c8 0%, #cf5aa6 60%, #b23f8a 100%)",
+                    "linear-gradient(225deg, #f0aad9 0%, #e398cb 55%, #d487bb 100%)",
                   boxShadow: [
-                    "inset -1px 1px 0 rgba(255,190,230,0.9)",
-                    "inset 1px -1px 0 rgba(110,25,80,0.4)",
-                    "0 0 0 0.5px rgba(255,190,230,0.7)",
-                    "-1.5px 1px 0 #9c3678",
-                    "-4px 2.5px 7px rgba(110,25,80,0.45)",
+                    "inset -1.5px 1px 2.5px rgba(255,234,247,0.9)",
+                    "inset 2px -1.5px 3.5px rgba(141,74,117,0.45)",
+                    "-1px 0.75px 2px rgba(141,74,117,0.45)",
+                    "-3.5px 2.5px 7px rgba(110,25,80,0.3)",
                   ].join(", "),
                 }}
                 aria-hidden
               >
                 <span
-                  className="flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full"
+                  className="flex h-[22px] w-[22px] shrink-0 rotate-90 items-center justify-center rounded-full"
                   style={{
                     background:
-                      "conic-gradient(from 20deg, #ffeaf7, #d48bb9 18%, #f8c2e6 36%, #a5628c 55%, #e887c8 72%, #fbd5ee 88%, #ffeaf7)",
+                      "conic-gradient(from 200deg, #fbd5ee, #f3aadb 20%, #ffeaf7 35%, #e294c8 55%, #b86d9c 75%, #e294c8 90%, #fbd5ee)",
                     boxShadow: [
-                      "inset 0 0 0 0.5px rgba(255,235,248,0.85)",
-                      "0 0 0 0.5px rgba(110,25,80,0.6)",
-                      "-1px 0.75px 0 #a5628c",
-                      "-2px 1.5px 0 #8d4a75",
-                      "-3.5px 2.5px 4px rgba(70,14,50,0.5)",
+                      "inset 0.5px 0.5px 0 rgba(255,240,250,0.9)",
+                      "0 0 0 0.5px rgba(110,25,80,0.55)",
+                      "0.5px 0.75px 0 #a5628c",
+                      "1.5px 2.5px 3.5px rgba(90,20,65,0.55)",
                     ].join(", "),
                   }}
                 >
                   <span
-                    className="h-[12px] w-[12px] rounded-full"
+                    className="flex h-[19px] w-[19px] items-center justify-center rounded-full"
                     style={{
-                      background:
-                        "radial-gradient(circle at 70% 35%, #b9ccff 0 9%, #28304a 20%, #08080c 60%)",
+                      background: [
+                        "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.1), transparent 45%)",
+                        "radial-gradient(circle closest-side, #0a0a0f 0 20%, #43455a 22.5%, #0b0b10 26% 31%, #30313c 34%, #18181d 38% 60%, #2a2a31 64%, #0f0f12 68% 90%, #030304 94% 100%)",
+                      ].join(", "),
                       boxShadow: [
-                        "inset 0 0 2px rgba(0,0,0,0.9)",
-                        "0 0 0 1px #2e1024",
-                        "0 0 0 1.5px #f0a3d3",
+                        "inset 0.75px 0.75px 1.5px rgba(0,0,0,0.9)",
+                        "0 0 0 0.5px rgba(70,14,50,0.7)",
                       ].join(", "),
                     }}
-                  />
+                  >
+                    <span
+                      className="h-[3.5px] w-[3.5px] rounded-full"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 38% 36%, #a9b8ff 0 12%, #3b4270 26%, #12131d 62%)",
+                        boxShadow: "0 0 0 0.4px #050507",
+                      }}
+                    />
+                  </span>
                 </span>
                 <span
-                  className="h-[3px] w-[3px] rounded-full bg-[#5a1743]"
-                  style={{ boxShadow: "-0.5px 0.5px 0 rgba(255,190,230,0.6)" }}
+                  className="h-[2.5px] w-[2.5px] rounded-full bg-[#8d4a75]"
+                  style={{ boxShadow: "-0.5px 0.5px 0.5px rgba(255,230,245,0.7)" }}
                 />
               </div>
 
-              <AppleLogo className="h-14 w-12" />
-              <div className="ipod-back-etched-title mt-3 w-full text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
-                <p className="leading-none">iPod</p>
-                <p className="mt-1.5 leading-tight">Concert Diary</p>
-              </div>
+              <AppleLogo className="absolute left-1/2 top-1/2 h-14 w-12 -translate-x-1/2 -translate-y-1/2" />
+              {SHOW_BACK_TITLE && (
+                <div className="ipod-back-etched-title absolute inset-x-6 top-[calc(50%+40px)] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
+                  <p className="leading-none">iPod</p>
+                  <p className="mt-1.5 leading-tight">Concert Diary</p>
+                </div>
+              )}
               <div className="mt-auto w-full pt-6">
                 <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-[#8f2f6d]/25 bg-[#8f2f6d]/10 px-2 py-0.5 text-center text-[10px] font-medium">
                   8GB
