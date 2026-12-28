@@ -158,7 +158,14 @@ export function IpodShell() {
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (touchLike || e.pointerType === "touch" || tiltLockedRef.current) return;
+    if (
+      touchLike ||
+      e.pointerType === "touch" ||
+      tiltLockedRef.current ||
+      e.buttons !== 0
+    ) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;

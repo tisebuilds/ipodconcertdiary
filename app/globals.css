@@ -9,11 +9,12 @@
     "Segoe UI Emoji", sans-serif;
   --screen-menu: #000000;
   --screen-now: #000000;
-  --ipod-scrollbar-track: #111113;
-  --ipod-scrollbar-track-deep: #0a0a0c;
-  --ipod-scrollbar-thumb: rgba(255, 255, 255, 0.28);
-  --ipod-scrollbar-thumb-hover: rgba(255, 255, 255, 0.42);
-  --ipod-scrollbar-separator: rgba(255, 255, 255, 0.06);
+  /* OLED list scrollbar: charcoal track, light thumb matching the selected row */
+  --ipod-scrollbar-track: #2a2b30;
+  --ipod-scrollbar-track-deep: #1e1f23;
+  --ipod-scrollbar-thumb: #d9dbe0;
+  --ipod-scrollbar-thumb-hover: #ffffff;
+  --ipod-scrollbar-separator: #000000;
   --ipod-body: #e54896;
   --ipod-body-deep: #9e2260;
   --ipod-body-edge: #ff7bb9;
@@ -55,24 +56,48 @@ body {
   }
 }
 
+/* iPod-style vertical scrollbar: persistent track, 1px dark rule, sharp thumb */
 .ipod-screen-scroll {
+  /* scroll (not auto): persistent vertical scrollbar so the gutter isn’t an empty strip on overlay OSes */
   overflow-y: scroll;
   scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ipod-scrollbar-thumb) var(--ipod-scrollbar-track);
+}
+
+/* Chrome ignores ::-webkit-scrollbar when these are set, so limit them to other engines. */
+@supports not selector(::-webkit-scrollbar) {
+  .ipod-screen-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ipod-scrollbar-thumb) var(--ipod-scrollbar-track);
+  }
 }
 
 .ipod-screen-scroll::-webkit-scrollbar {
-  width: 5px;
+  width: 8px;
 }
 
 .ipod-screen-scroll::-webkit-scrollbar-track {
   background-color: var(--ipod-scrollbar-track);
+  background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0.05) 2px
+    ),
+    linear-gradient(
+      180deg,
+      #34363c 0%,
+      var(--ipod-scrollbar-track) 45%,
+      var(--ipod-scrollbar-track-deep) 100%
+    );
+  box-shadow: inset 1px 0 0 var(--ipod-scrollbar-separator);
 }
 
 .ipod-screen-scroll::-webkit-scrollbar-thumb {
+  min-height: 24px;
   background-color: var(--ipod-scrollbar-thumb);
-  border-radius: 99px;
+  border-left: 1px solid var(--ipod-scrollbar-separator);
+  border-radius: 0;
 }
 
 .ipod-screen-scroll::-webkit-scrollbar-thumb:hover {
