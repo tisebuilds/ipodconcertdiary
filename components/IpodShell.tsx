@@ -28,6 +28,25 @@ const HALF_THICKNESS = IPOD_THICKNESS_PX / 2;
 /** Face-on rest. Pointer tilt is temporary and returns here on leave. */
 const REST_TILT = { x: 0, y: 0 };
 
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")`;
+
+const shellBackStyle: CSSProperties = {
+  width: IPOD_SHELL_WIDTH_PX,
+  backgroundImage: [
+    GRAIN,
+    "radial-gradient(110% 55% at 38% 20%, rgba(255,226,244,0.55), transparent 72%)",
+    "linear-gradient(170deg, #f6b9e1 0%, #f3aadb 50%, #e294c8 100%)",
+  ].join(", "),
+  backgroundSize: "120px 120px, auto, auto",
+  backgroundBlendMode: "soft-light, normal, normal",
+  boxShadow: [
+    "inset 0 0 0 2px #d48bb9",
+    "inset 0 0 0 2.5px #8d4a75",
+    "inset 0 0 0 3.5px rgba(255,225,243,0.75)",
+    "0 30px 60px -15px rgba(0,0,0,0.35)",
+  ].join(", "),
+};
+
 function useShellScale() {
   const [scale, setScale] = useState(1);
 
@@ -63,9 +82,17 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 function AppleLogo({ className }: { className?: string }) {
   return (
-    <span
-      className={cn("ipod-back-apple inline-block", className)}
+    <div
       aria-hidden
+      className={className}
+      style={{
+        background: "linear-gradient(160deg, #e58ac4, #dc7db8)",
+        maskImage: "url(/apple-logo-white.png)",
+        maskMode: "luminance",
+        maskSize: "contain",
+        maskPosition: "center",
+        maskRepeat: "no-repeat",
+      }}
     />
   );
 }
@@ -268,11 +295,12 @@ export function IpodShell() {
 
             <div
               className={cn(
-                "ipod-face ipod-face-back flex flex-col items-center px-6 pb-8 pt-12",
+                "ipod-face ipod-face-back flex flex-col items-center border border-[#a5628c] px-6 pb-8 pt-12",
                 !flipped && "pointer-events-none",
               )}
               style={{
                 ...faceStyle,
+                ...shellBackStyle,
                 transform: `rotateY(180deg) translateZ(${HALF_THICKNESS}px)`,
               }}
               aria-hidden={!flipped}
@@ -280,11 +308,24 @@ export function IpodShell() {
               <div className="ipod-sheen-back" aria-hidden />
               {/* 5th gen Nano: video camera + mic in bottom-left (vertical pill, matches device reference) */}
               <div
-                className="pointer-events-none absolute bottom-[6rem] left-3 z-10 flex h-[17px] w-[46px] origin-center -rotate-90 items-center justify-between rounded-full border border-white/35 bg-gradient-to-b from-[#ececee] to-[#9ea0a8] px-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_0_0_0.5px_rgba(0,0,0,0.12)]"
+                className="pointer-events-none absolute bottom-[6rem] left-3 z-10 flex h-[17px] w-[46px] origin-center -rotate-90 items-center justify-between rounded-full border px-2"
+                style={{
+                  background:
+                    "linear-gradient(190deg, #e887c8, #cf5aa6 60%, #b23f8a)",
+                  borderColor: "rgba(255,190,230,0.7)",
+                  boxShadow: "-4px 2px 7px rgba(110,25,80,0.45)",
+                }}
                 aria-hidden
               >
-                <span className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#050505] shadow-[inset_0_0_3px_rgba(255,255,255,0.12)] ring-[0.5px] ring-black/50" />
-                <span className="mb-px mr-px h-[3px] w-[3px] rounded-full bg-[#1c1c1c]" />
+                <span
+                  className="h-[10px] w-[10px] shrink-0 rounded-full"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 70% 35%, #b9ccff 0 9%, #28304a 20%, #08080c 60%)",
+                    boxShadow: "0 0 0 1px #f0a3d3",
+                  }}
+                />
+                <span className="mb-px mr-px h-[3px] w-[3px] rounded-full bg-[#5a1743]" />
               </div>
 
               <AppleLogo className="h-14 w-12" />
@@ -293,7 +334,7 @@ export function IpodShell() {
                 <p className="mt-1.5 leading-tight">Concert Diary</p>
               </div>
               <div className="mt-auto w-full pt-6">
-                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm px-2 py-0.5 text-center text-[10px] font-medium">
+                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-[#8f2f6d]/25 bg-[#8f2f6d]/10 px-2 py-0.5 text-center text-[10px] font-medium">
                   8GB
                 </div>
                 <p className="ipod-back-etched-legal mt-3 text-center text-[5px] leading-relaxed">

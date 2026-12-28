@@ -45,8 +45,8 @@ export function NowPlayingView() {
   const elapsedForBar = useYtProgress ? youtubeProgress.elapsedMs : elapsedMs;
   const durationForBar = useYtProgress ? youtubeProgress.durationMs : durationMs;
 
-  const title = highlightSong || artist;
-  const subtitle = [artist, venue || city].filter(Boolean).join(" · ");
+  const title = [artist, venue || city].filter(Boolean).join(" · ");
+  const subtitle = highlightSong || artist;
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-black text-white">
