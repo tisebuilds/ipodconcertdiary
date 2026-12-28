@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -11,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { ClickWheel } from "@/components/ClickWheel";
+import { useIpod } from "@/components/IpodContext";
 import { IpodScreen } from "@/components/IpodScreen";
 import { LcdBezel } from "@/components/LcdBezel";
 import { cn } from "@/lib/cn";
@@ -63,13 +63,8 @@ function isEditableTarget(target: EventTarget | null): boolean {
 
 function AppleLogo({ className }: { className?: string }) {
   return (
-    <Image
-      src="/apple-logo-white.png"
-      alt=""
-      width={48}
-      height={56}
-      draggable={false}
-      className={cn("object-contain mix-blend-lighten", className)}
+    <span
+      className={cn("ipod-back-apple inline-block", className)}
       aria-hidden
     />
   );
@@ -107,6 +102,8 @@ function ChassisVolume() {
 export function IpodShell() {
   const scale = useShellScale();
   const reduceMotion = useReducedMotion();
+  const { view } = useIpod();
+  const nowPlaying = view === "nowPlaying";
   const stageRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(false);
   const [flipInteractionCount, setFlipInteractionCount] = useState(0);
@@ -188,17 +185,6 @@ export function IpodShell() {
         {flipped ? "Showing back of device" : "Showing front of device"}
       </span>
 
-      <div className="mb-4 flex justify-center">
-        <button
-          type="button"
-          className="ipod-flip-control"
-          onClick={flip}
-          aria-pressed={flipped}
-        >
-          {flipped ? "Show front" : "Flip"}
-        </button>
-      </div>
-
       <div
         ref={stageRef}
         className="ipod-stage relative mx-auto"
@@ -213,9 +199,6 @@ export function IpodShell() {
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
       >
-        <div className="ipod-cast-shadow" aria-hidden />
-        <div className="ipod-contact-shadow" aria-hidden />
-
         <div className="ipod-tilt h-full w-full">
           <motion.div
             className="ipod-device h-full w-full"
@@ -259,8 +242,11 @@ export function IpodShell() {
             >
               <div className="ipod-glass">
                 <div className="flex h-full flex-col px-[14px] pb-[22px] pt-[20px]">
-                  <LcdBezel className="w-full shrink-0">
-                    <IpodScreen className="h-[252px]" />
+                  <LcdBezel
+                    className="h-[264px] w-full shrink-0"
+                    flush={nowPlaying}
+                  >
+                    <IpodScreen className="h-full w-full" flush={nowPlaying} />
                   </LcdBezel>
                   <div className="flex min-h-0 flex-1 items-center justify-center">
                     <div className="ipod-wheel-well p-[10px]">
@@ -284,7 +270,7 @@ export function IpodShell() {
               }}
               aria-hidden={!flipped}
             >
-              <div className="ipod-sheen" aria-hidden />
+              <div className="ipod-sheen-back" aria-hidden />
               {/* 5th gen Nano: video camera + mic in bottom-left (vertical pill, matches device reference) */}
               <div
                 className="pointer-events-none absolute bottom-[6rem] left-3 z-10 flex h-[17px] w-[46px] origin-center -rotate-90 items-center justify-between rounded-full border border-white/35 bg-gradient-to-b from-[#ececee] to-[#9ea0a8] px-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_0_0_0.5px_rgba(0,0,0,0.12)]"
@@ -300,7 +286,7 @@ export function IpodShell() {
                 <p className="mt-1.5 leading-tight">Concert Diary</p>
               </div>
               <div className="mt-auto w-full pt-6">
-                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-white/20 bg-black/10 px-2 py-0.5 text-center text-[10px] font-medium">
+                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm px-2 py-0.5 text-center text-[10px] font-medium">
                   8GB
                 </div>
                 <p className="ipod-back-etched-legal mt-3 text-center text-[5px] leading-relaxed">
@@ -313,6 +299,8 @@ export function IpodShell() {
           </motion.div>
         </div>
       </div>
+
+      <p className="ipod-flip-hint">Press the space bar to flip</p>
     </div>
   );
 }

@@ -12,13 +12,20 @@ type IpodScreenProps = {
   className?: string;
   /** When true, no inner bezel — use when the screen is already inside a framed card (e.g. mobile). */
   embedded?: boolean;
+  /** Now Playing fills the OLED with no second rounded frame. */
+  flush?: boolean;
 };
 
 const ease = [0.25, 0.9, 0.35, 1] as const;
 
-export function IpodScreen({ className, embedded = false }: IpodScreenProps) {
+export function IpodScreen({
+  className,
+  embedded = false,
+  flush = false,
+}: IpodScreenProps) {
   const { view, transitionDir } = useIpod();
   const reduceMotion = useReducedMotion();
+  const flushFrame = flush || view === "nowPlaying";
 
   const duration =
     reduceMotion ? 0 : transitionDir === "forward" ? 0.22 : 0.2;
@@ -47,9 +54,13 @@ export function IpodScreen({ className, embedded = false }: IpodScreenProps) {
     <div
       className={cn(
         "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
-        embedded
-          ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
-          : "rounded-[14px] border border-white/[0.06]",
+        flushFrame
+          ? embedded
+            ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
+            : "rounded-[18px] border-0"
+          : embedded
+            ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
+            : "rounded-[14px] border border-white/[0.06]",
         className,
       )}
     >
@@ -71,22 +82,24 @@ export function IpodScreen({ className, embedded = false }: IpodScreenProps) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 z-[2]",
-          embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[14px]",
-        )}
-        style={{
-          background: `linear-gradient(
+      {flushFrame ? null : (
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 z-[2]",
+            embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[14px]",
+          )}
+          style={{
+            background: `linear-gradient(
             128deg,
             rgba(255, 255, 255, 0.14) 0%,
             rgba(255, 255, 255, 0.04) 20%,
             transparent 46%
           )`,
-          boxShadow: "inset 0 0 18px rgba(0, 0, 0, 0.35)",
-        }}
-        aria-hidden
-      />
+            boxShadow: "inset 0 0 18px rgba(0, 0, 0, 0.35)",
+          }}
+          aria-hidden
+        />
+      )}
     </div>
   );
 }
