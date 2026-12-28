@@ -83,15 +83,15 @@ function isEditableTarget(target: EventTarget | null): boolean {
   return false;
 }
 
-function AppleLogo({ className }: { className?: string }) {
+function TiseLogo({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
       className={className}
       style={{
         background: "linear-gradient(160deg, #e58ac4, #dc7db8)",
-        maskImage: "url(/apple-logo-white.png)",
-        maskMode: "luminance",
+        maskImage: "url(/tise-logo.svg)",
+        maskMode: "alpha",
         maskSize: "contain",
         maskPosition: "center",
         maskRepeat: "no-repeat",
@@ -367,9 +367,9 @@ export function IpodShell() {
                 />
               </div>
 
-              <AppleLogo className="absolute left-1/2 top-1/2 h-14 w-12 -translate-x-1/2 -translate-y-1/2" />
+              <TiseLogo className="ipod-back-logo absolute left-1/2 top-1/2 h-[61px] w-[160px] -translate-x-1/2 -translate-y-1/2" />
               {SHOW_BACK_TITLE && (
-                <div className="ipod-back-etched-title absolute inset-x-6 top-[calc(50%+40px)] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
+                <div className="ipod-back-etched-title absolute inset-x-6 top-[calc(50%+43px)] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
                   <p className="leading-none">iPod</p>
                   <p className="mt-1.5 leading-tight">Concert Diary</p>
                 </div>
