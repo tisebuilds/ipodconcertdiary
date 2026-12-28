@@ -364,17 +364,17 @@ body {
 
 @layer components {
   .ipod-back-etched-title {
-    color: #8f2f6d;
+    color: #5a0c35;
     text-shadow: none;
   }
 
   .ipod-back-etched-capacity {
-    color: #6f2353;
+    color: #3a0622;
     text-shadow: none;
   }
 
   .ipod-back-etched-legal {
-    color: #6f2353;
+    color: #3a0622;
     text-shadow: none;
   }
 }

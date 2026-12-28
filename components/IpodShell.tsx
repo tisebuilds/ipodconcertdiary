@@ -34,15 +34,15 @@ const shellBackStyle: CSSProperties = {
   width: IPOD_SHELL_WIDTH_PX,
   backgroundImage: [
     GRAIN,
-    "radial-gradient(110% 55% at 38% 20%, rgba(255,226,244,0.55), transparent 72%)",
-    "linear-gradient(170deg, #f6b9e1 0%, #f3aadb 50%, #e294c8 100%)",
+    "radial-gradient(110% 55% at 38% 20%, rgba(255,208,230,0.4), transparent 72%)",
+    "linear-gradient(170deg, #f0629f 0%, #e54896 50%, #d43d86 100%)",
   ].join(", "),
   backgroundSize: "120px 120px, auto, auto",
   backgroundBlendMode: "soft-light, normal, normal",
   boxShadow: [
-    "inset 0 0 0 2px #d48bb9",
-    "inset 0 0 0 2.5px #8d4a75",
-    "inset 0 0 0 3.5px rgba(255,225,243,0.75)",
+    "inset 0 0 0 2px #c43378",
+    "inset 0 0 0 2.5px #7a1848",
+    "inset 0 0 0 3.5px rgba(255,174,211,0.75)",
     "0 30px 60px -15px rgba(0,0,0,0.35)",
   ].join(", "),
 };
@@ -86,7 +86,7 @@ function AppleLogo({ className }: { className?: string }) {
       aria-hidden
       className={className}
       style={{
-        background: "linear-gradient(160deg, #e58ac4, #dc7db8)",
+        background: "linear-gradient(160deg, #b82f72, #a62666)",
         maskImage: "url(/apple-logo-white.png)",
         maskMode: "luminance",
         maskSize: "contain",
@@ -295,7 +295,7 @@ export function IpodShell() {
 
             <div
               className={cn(
-                "ipod-face ipod-face-back flex flex-col items-center border border-[#a5628c] px-6 pb-8 pt-12",
+                "ipod-face ipod-face-back flex flex-col items-center border border-[#9e2260] px-6 pb-8 pt-12",
                 !flipped && "pointer-events-none",
               )}
               style={{
@@ -311,9 +311,9 @@ export function IpodShell() {
                 className="pointer-events-none absolute bottom-[6rem] left-3 z-10 flex h-[17px] w-[46px] origin-center -rotate-90 items-center justify-between rounded-full border px-2"
                 style={{
                   background:
-                    "linear-gradient(190deg, #e887c8, #cf5aa6 60%, #b23f8a)",
-                  borderColor: "rgba(255,190,230,0.7)",
-                  boxShadow: "-4px 2px 7px rgba(110,25,80,0.45)",
+                    "linear-gradient(190deg, #ff7bb9, #c43378 60%, #9e2260)",
+                  borderColor: "rgba(255,208,230,0.7)",
+                  boxShadow: "-4px 2px 7px rgba(80,10,40,0.45)",
                 }}
                 aria-hidden
               >
@@ -322,10 +322,10 @@ export function IpodShell() {
                   style={{
                     background:
                       "radial-gradient(circle at 70% 35%, #b9ccff 0 9%, #28304a 20%, #08080c 60%)",
-                    boxShadow: "0 0 0 1px #f0a3d3",
+                    boxShadow: "0 0 0 1px #ffaad3",
                   }}
                 />
-                <span className="mb-px mr-px h-[3px] w-[3px] rounded-full bg-[#5a1743]" />
+                <span className="mb-px mr-px h-[3px] w-[3px] rounded-full bg-[#4a082b]" />
               </div>
 
               <AppleLogo className="h-14 w-12" />
@@ -334,7 +334,7 @@ export function IpodShell() {
                 <p className="mt-1.5 leading-tight">Concert Diary</p>
               </div>
               <div className="mt-auto w-full pt-6">
-                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-[#8f2f6d]/25 bg-[#8f2f6d]/10 px-2 py-0.5 text-center text-[10px] font-medium">
+                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-[#4a082b]/30 bg-[#4a082b]/10 px-2 py-0.5 text-center text-[10px] font-medium">
                   8GB
                 </div>
                 <p className="ipod-back-etched-legal mt-3 text-center text-[5px] leading-relaxed">
