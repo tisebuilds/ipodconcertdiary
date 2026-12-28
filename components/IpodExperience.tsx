@@ -15,8 +15,8 @@ export function IpodExperience() {
       <ConcertVenueBackdrop concert={currentConcert} active={venueBackdrop} />
       <div
         className={cn(
-          "ipod-studio relative z-10 flex min-h-screen items-center justify-center px-3 py-8",
-          venueBackdrop && "bg-transparent",
+          "relative z-10 flex min-h-screen items-center justify-center px-3 py-10",
+          venueBackdrop ? "bg-transparent" : "bg-white",
         )}
       >
         <IpodBootChime />

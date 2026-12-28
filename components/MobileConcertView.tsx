@@ -14,7 +14,7 @@ export function MobileConcertView({
   return (
     <div
       className={cn(
-        "flex min-h-[100dvh] w-full flex-col bg-[#161214] pt-[max(0.75rem,env(safe-area-inset-top))] [color-scheme:dark]",
+        "flex min-h-[100dvh] w-full flex-col bg-white pt-[max(0.75rem,env(safe-area-inset-top))] [color-scheme:light]",
         className,
       )}
     >

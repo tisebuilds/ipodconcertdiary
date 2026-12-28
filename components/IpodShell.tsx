@@ -25,8 +25,8 @@ import {
 const FLIP_EASE = [0.18, 0.045, 0.22, 1] as const;
 const FLIP_SCALE_MID = 0.987;
 const HALF_THICKNESS = IPOD_THICKNESS_PX / 2;
-/** Product-shot rest pose so the 40px side wall reads even in “front” views. */
-const REST_TILT = { x: 22, y: -26 };
+/** Face-on rest. Pointer tilt is temporary and returns here on leave. */
+const REST_TILT = { x: 0, y: 0 };
 
 function useShellScale() {
   const [scale, setScale] = useState(1);
@@ -150,15 +150,26 @@ export function IpodShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [flip]);
 
+  const tiltLockedRef = useRef(false);
+
+  const onPointerDown = () => {
+    tiltLockedRef.current = true;
+  };
+
+  const onPointerUp = () => {
+    tiltLockedRef.current = false;
+  };
+
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (touchLike || e.pointerType === "touch") return;
+    if (touchLike || e.pointerType === "touch" || tiltLockedRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    applyTilt(REST_TILT.x + py * -16, REST_TILT.y + px * 20);
+    applyTilt(py * -6, px * 8);
   };
 
   const onPointerLeave = () => {
+    tiltLockedRef.current = false;
     applyTilt(REST_TILT.x, REST_TILT.y);
   };
 
@@ -196,6 +207,9 @@ export function IpodShell() {
           width: IPOD_SHELL_WIDTH_PX,
           height: IPOD_SHELL_HEIGHT_PX,
         }}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
       >
@@ -271,17 +285,28 @@ export function IpodShell() {
               aria-hidden={!flipped}
             >
               <div className="ipod-sheen" aria-hidden />
-              <AppleLogo className="h-14 w-12 opacity-90" />
-              <div className="ipod-back-etched-title mt-4 w-full text-center font-[system-ui] text-[22px] font-light tracking-[0.04em]">
+              {/* 5th gen Nano: video camera + mic in bottom-left (vertical pill, matches device reference) */}
+              <div
+                className="pointer-events-none absolute bottom-[6rem] left-3 z-10 flex h-[17px] w-[46px] origin-center -rotate-90 items-center justify-between rounded-full border border-white/35 bg-gradient-to-b from-[#ececee] to-[#9ea0a8] px-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.65),0_0_0_0.5px_rgba(0,0,0,0.12)]"
+                aria-hidden
+              >
+                <span className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#050505] shadow-[inset_0_0_3px_rgba(255,255,255,0.12)] ring-[0.5px] ring-black/50" />
+                <span className="mb-px mr-px h-[3px] w-[3px] rounded-full bg-[#1c1c1c]" />
+              </div>
+
+              <AppleLogo className="h-14 w-12" />
+              <div className="ipod-back-etched-title mt-3 w-full text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
                 <p className="leading-none">iPod</p>
                 <p className="mt-1.5 leading-tight">Concert Diary</p>
               </div>
               <div className="mt-auto w-full pt-6">
-                <div className="ipod-back-etched-capacity mx-auto w-fit text-center text-[11px] font-medium tracking-[0.18em]">
-                  CLASSIC
+                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-white/20 bg-black/10 px-2 py-0.5 text-center text-[10px] font-medium">
+                  8GB
                 </div>
-                <p className="ipod-back-etched-legal mt-3 text-center text-[6px] leading-relaxed">
-                  Designed by Tise in New York City. Assembled in Cursor.
+                <p className="ipod-back-etched-legal mt-3 text-center text-[5px] leading-relaxed">
+                  Model A1320 · Riff by Tise in New York City. Assembled in Cursor.
+                  <br />
+                  FCC ID: BCGA1320 IC: 579C-A1320
                 </p>
               </div>
             </div>

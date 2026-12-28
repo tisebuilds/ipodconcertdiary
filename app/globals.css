@@ -30,13 +30,12 @@
 
 html,
 body {
-  background-color: #161214;
+  background-color: #ffffff;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  color-scheme: dark;
 }
 
 @media (max-width: 399px) {
@@ -44,27 +43,16 @@ body {
     --ipod-wheel-size: 168px;
   }
 
-  html,
+  html {
+    background-color: #ffffff;
+  }
+
   body {
-    background-color: #161214;
+    background-color: #ffffff;
     min-height: 100dvh;
     overflow-x: hidden;
+    color-scheme: light;
   }
-}
-
-.ipod-studio {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: visible;
-  background:
-    radial-gradient(
-      ellipse 90% 70% at 50% 18%,
-      #4a2c38 0%,
-      #2a1c22 38%,
-      #161214 72%,
-      #0e0c0d 100%
-    );
 }
 
 .ipod-screen-scroll {
@@ -382,9 +370,9 @@ body {
 
 .ipod-flip-control {
   appearance: none;
-  border: 1px solid rgba(255, 174, 211, 0.28);
-  background: rgba(18, 12, 16, 0.62);
-  color: #f7d7e6;
+  border: 1px solid rgba(158, 34, 96, 0.28);
+  background: rgba(255, 255, 255, 0.86);
+  color: #9e2260;
   border-radius: 999px;
   padding: 7px 14px;
   font-size: 12px;
@@ -395,8 +383,8 @@ body {
 }
 
 .ipod-flip-control:hover {
-  border-color: rgba(255, 174, 211, 0.5);
-  color: #fff;
+  border-color: rgba(158, 34, 96, 0.5);
+  color: #6d1540;
 }
 
 .ipod-flip-control:focus-visible {
