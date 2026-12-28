@@ -366,7 +366,7 @@ export function IpodShell() {
                 />
               </div>
 
-              <TiseLogo className="ipod-back-logo absolute left-1/2 top-[148px] h-[132px] w-[194px] -translate-x-1/2" />
+              <TiseLogo className="ipod-back-logo absolute left-1/2 top-[148px] h-[96.7px] w-[85px] -translate-x-1/2" />
               {SHOW_BACK_TITLE && (
                 <div className="ipod-back-etched-title absolute inset-x-6 top-[292px] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
                   <p className="leading-none">iPod</p>
