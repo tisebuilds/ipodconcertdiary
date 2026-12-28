@@ -25,7 +25,8 @@ import {
 const FLIP_EASE = [0.18, 0.045, 0.22, 1] as const;
 const FLIP_SCALE_MID = 0.987;
 const HALF_THICKNESS = IPOD_THICKNESS_PX / 2;
-const REST_TOUCH_TILT = { x: 8, y: -12 };
+/** Product-shot rest pose so the 40px side wall reads even in “front” views. */
+const REST_TILT = { x: 22, y: -26 };
 
 function useShellScale() {
   const [scale, setScale] = useState(1);
@@ -126,8 +127,7 @@ export function IpodShell() {
     const mq = window.matchMedia("(hover: none), (pointer: coarse)");
     const apply = () => {
       setTouchLike(mq.matches);
-      if (mq.matches) applyTilt(REST_TOUCH_TILT.x, REST_TOUCH_TILT.y);
-      else applyTilt(0, 0);
+      applyTilt(REST_TILT.x, REST_TILT.y);
     };
     apply();
     mq.addEventListener("change", apply);
@@ -155,12 +155,11 @@ export function IpodShell() {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    applyTilt(py * -18, px * 22);
+    applyTilt(REST_TILT.x + py * -16, REST_TILT.y + px * 20);
   };
 
   const onPointerLeave = () => {
-    if (touchLike) applyTilt(REST_TOUCH_TILT.x, REST_TOUCH_TILT.y);
-    else applyTilt(0, 0);
+    applyTilt(REST_TILT.x, REST_TILT.y);
   };
 
   const faceStyle: CSSProperties = {
@@ -193,7 +192,7 @@ export function IpodShell() {
         ref={stageRef}
         className="ipod-stage relative mx-auto"
         style={{
-          perspective: "980px",
+          perspective: "860px",
           width: IPOD_SHELL_WIDTH_PX,
           height: IPOD_SHELL_HEIGHT_PX,
         }}

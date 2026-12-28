@@ -38,30 +38,18 @@ function SkipForwardIcon({ className }: { className?: string }) {
   );
 }
 
-function PlayIcon({ className }: { className?: string }) {
+function PlayPauseIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 24 24"
+      viewBox="0 0 32 16"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
     >
-      <path d="M9 6v12l9-6-9-6z" />
-    </svg>
-  );
-}
-
-function PauseIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <path d="M8.5 6h2.5v12h-2.5V6zm4.5 0h2.5v12H13V6z" />
+      <path d="M1.2 1.4 12.4 8 1.2 14.6Z" />
+      <rect x="17.2" y="1.6" width="3.4" height="12.8" rx="0.7" />
+      <rect x="23.4" y="1.6" width="3.4" height="12.8" rx="0.7" />
     </svg>
   );
 }
@@ -276,8 +264,7 @@ export function ClickWheel() {
           onClick={onPlayRing}
           disabled={view !== "nowPlaying"}
         >
-          <PlayIcon className={WHEEL_MEDIA_ICON} />
-          <PauseIcon className={WHEEL_MEDIA_ICON} />
+          <PlayPauseIcon className="pointer-events-none h-[0.85rem] w-[1.7rem] shrink-0" />
         </button>
 
         <button
