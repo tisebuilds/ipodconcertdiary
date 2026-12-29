@@ -9,19 +9,14 @@ import { useIpod } from "@/components/IpodContext";
 
 type IpodScreenProps = {
   className?: string;
-  /** Now Playing fills the OLED with no second rounded frame. */
-  flush?: boolean;
 };
 
 const ease = [0.25, 0.9, 0.35, 1] as const;
 
-export function IpodScreen({
-  className,
-  flush = false,
-}: IpodScreenProps) {
+export function IpodScreen({ className }: IpodScreenProps) {
   const { view, transitionDir } = useIpod();
   const reduceMotion = useReducedMotion();
-  const flushFrame = flush || view === "nowPlaying";
+  const nowPlaying = view === "nowPlaying";
 
   const duration =
     reduceMotion ? 0 : transitionDir === "forward" ? 0.22 : 0.2;
@@ -50,9 +45,7 @@ export function IpodScreen({
     <div
       className={cn(
         "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
-        flushFrame
-          ? "rounded-[18px] border-0"
-          : "rounded-[14px] border border-white/[0.06]",
+        "rounded-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
         className,
       )}
     >
@@ -74,7 +67,7 @@ export function IpodScreen({
           </motion.div>
         </AnimatePresence>
       </div>
-      {flushFrame ? null : (
+      {nowPlaying ? null : (
         <div
           className="pointer-events-none absolute inset-0 z-[2] rounded-[14px]"
           style={{

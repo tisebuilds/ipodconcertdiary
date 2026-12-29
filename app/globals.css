@@ -18,7 +18,7 @@
   --ipod-body: #f3aadb;
   --ipod-body-deep: #b86d9c;
   --ipod-body-edge: #f8c2e6;
-  --ipod-ring: #3a3e45;
+  --ipod-ring: #242424;
   --ipod-wheel-artboard: 176px;
   --ipod-wheel-size: 176px;
   --ipod-tilt-x: 0deg;
@@ -280,13 +280,17 @@ body {
   position: absolute;
   inset: 5px;
   border-radius: 28px;
-  background:
-    linear-gradient(180deg, #0d0e12 0%, #070709 48%, #08090c 100%);
+  background: #080808;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.03),
     0 0 0 1px rgba(80, 10, 40, 0.25);
   overflow: hidden;
+}
+
+.ipod-screenbox {
+  padding: 4px;
+  background: #030304;
 }
 
 .ipod-sheen {
@@ -332,11 +336,84 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: radial-gradient(circle at 50% 42%, #121318 0%, #070709 70%);
+  background: #000;
   box-shadow:
-    inset 0 8px 16px rgba(0, 0, 0, 0.72),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 1px 0 rgba(255, 255, 255, 0.04);
+    inset 0 2px 5px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ipod-wheel {
+  background: #242424;
+  box-shadow: 0 0 0 1px #000;
+}
+
+.ipod-wheel-key {
+  color: #f4f4f4;
+  text-shadow: none;
+  transition-property: transform, color, filter, opacity;
+}
+
+.ipod-wheel-key:hover {
+  color: #fff;
+}
+
+.ipod-wheel-key:active {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ipod-wheel-menu {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "Nimbus Sans",
+    Arial, "Liberation Sans", sans-serif;
+  font-weight: 700;
+  font-size: calc(var(--ipod-wheel-artboard, 176px) * 0.061);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 6px 8px;
+  /* Compensate for the tracking after the last letter so MENU stays optically centered. */
+  padding-left: calc(8px + var(--ipod-wheel-artboard, 176px) * 0.00366);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+.ipod-wheel-icon {
+  display: block;
+  width: calc(var(--ipod-wheel-artboard, 176px) * 0.108);
+  height: calc(var(--ipod-wheel-artboard, 176px) * 0.072);
+  shape-rendering: geometricPrecision;
+}
+
+.ipod-wheel-icon-play {
+  width: calc(var(--ipod-wheel-artboard, 176px) * 0.135);
+  height: calc(var(--ipod-wheel-artboard, 176px) * 0.072);
+}
+
+.ipod-wheel-center {
+  background: #121212;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 3px #000,
+    0 0 0 4px rgba(255, 255, 255, 0.05),
+    inset 0 3px 5px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  transition-property: transform, background, box-shadow;
+}
+
+.ipod-wheel-center:hover {
+  background: #191919;
+}
+
+.ipod-wheel-center:active {
+  background: #0c0c0c;
+  transform: translate(-50%, -50%) scale(0.96);
+  box-shadow:
+    0 0 0 3px #000,
+    0 0 0 4px rgba(255, 255, 255, 0.05),
+    inset 0 4px 6px rgba(0, 0, 0, 0.95);
 }
 
 .ipod-flip-hint {
@@ -381,7 +458,7 @@ body {
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
   html,
   body {
-    background-color: #0d0e12;
+    background-color: #080808;
     min-height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
@@ -410,12 +487,7 @@ body {
       max(20px, env(safe-area-inset-bottom))
       max(var(--ipod-mobile-inset-x), env(safe-area-inset-left));
     overflow: hidden;
-    background: linear-gradient(
-      180deg,
-      #0d0e12 0%,
-      #070709 48%,
-      #08090c 100%
-    );
+    background: #080808;
     touch-action: manipulation;
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
@@ -428,16 +500,8 @@ body {
     border-radius: 22px;
   }
 
-  .ipod-mobile-screen > div:last-child {
-    border-radius: 22px;
-  }
-
   .ipod-mobile-screen > div:first-child {
     border-radius: 18px;
-  }
-
-  .ipod-mobile-screen.p-0 > div:first-child {
-    border-radius: 22px;
   }
 
   .ipod-mobile-sheen {

@@ -10,4 +10,4 @@ export const IPOD_PINK_DEEP = "#B86D9C";
 export const IPOD_PINK_SPEC = "#F8C2E6";
 export const IPOD_PINK_SPEC_HI = "#FBD5EE";
 export const IPOD_GLASS = "#070709";
-export const IPOD_WHEEL = "#3A3E45";
+export const IPOD_WHEEL = "#242424";

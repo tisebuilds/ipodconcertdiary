@@ -12,11 +12,11 @@ export function MobileConcertView() {
 
   return (
     <div className="ipod-mobile">
-      <LcdBezel className="ipod-mobile-screen min-h-0 min-w-0 flex-1" flush={nowPlaying}>
-        <IpodScreen className="h-full w-full" flush={nowPlaying} />
+      <LcdBezel className="ipod-mobile-screen min-h-0 min-w-0 flex-1">
+        <IpodScreen className="h-full w-full" />
       </LcdBezel>
       <div className="ipod-mobile-wheel flex shrink-0 items-center justify-center">
-        <div className="ipod-wheel-well p-3">
+        <div className="ipod-wheel-well p-[9px]">
           <ClickWheel touch />
         </div>
       </div>
