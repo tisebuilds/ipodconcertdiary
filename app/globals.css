@@ -497,6 +497,11 @@ body {
     text-shadow: none;
   }
 
+  .ipod-back-etched-capacity {
+    color: #6f2353;
+    text-shadow: none;
+  }
+
   .ipod-back-etched-legal {
     color: var(--ipod-ink);
     text-shadow: none;

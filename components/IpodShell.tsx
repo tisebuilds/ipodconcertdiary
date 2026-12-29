@@ -307,6 +307,63 @@ export function IpodShell() {
               aria-hidden={!flipped}
             >
               <div className="ipod-sheen-back" aria-hidden />
+              {/* Single camera with the mic below it, top left. */}
+              <div
+                className="ipod-back-camera pointer-events-none absolute left-[22px] top-[22px] z-10 flex h-[59px] w-[29px] flex-col items-center justify-between rounded-full pb-[11.5px] pt-[3px]"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #f0aad9 0%, #e398cb 55%, #d487bb 100%)",
+                  boxShadow: [
+                    "inset 1px 1.5px 2.5px rgba(255,234,247,0.9)",
+                    "inset -1.5px -2px 3.5px rgba(141,74,117,0.45)",
+                    "0.75px 1px 2px rgba(141,74,117,0.45)",
+                    "2.5px 3.5px 7px rgba(110,25,80,0.3)",
+                  ].join(", "),
+                }}
+                aria-hidden
+              >
+                <span
+                  className="flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 200deg, #fbd5ee, #f3aadb 20%, #ffeaf7 35%, #e294c8 55%, #b86d9c 75%, #e294c8 90%, #fbd5ee)",
+                    boxShadow: [
+                      "inset 0.5px 0.5px 0 rgba(255,240,250,0.9)",
+                      "0 0 0 0.5px rgba(110,25,80,0.55)",
+                      "0.5px 0.75px 0 #a5628c",
+                      "1.5px 2.5px 3.5px rgba(90,20,65,0.55)",
+                    ].join(", "),
+                  }}
+                >
+                  <span
+                    className="flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#0f0f12]"
+                    style={{
+                      boxShadow: [
+                        "inset 0 0 1.5px #030304",
+                        "0 0 0 0.5px rgba(70,14,50,0.7)",
+                      ].join(", "),
+                    }}
+                  >
+                    <span
+                      className="flex h-[7px] w-[7px] items-center justify-center rounded-full bg-[#12131d]"
+                      style={{ boxShadow: "0 0 0 0.75px #30313c" }}
+                    >
+                      <span
+                        className="h-[2px] w-[2px] rounded-full"
+                        style={{
+                          background:
+                            "radial-gradient(circle closest-side, #a9b8ff 0 45%, #3b4270 100%)",
+                        }}
+                      />
+                    </span>
+                  </span>
+                </span>
+                <span
+                  className="h-[3px] w-[3px] rounded-full bg-[#8d4a75]"
+                  style={{ boxShadow: "0.5px 0.5px 0.5px rgba(255,230,245,0.7)" }}
+                />
+              </div>
+
               <TiseLogo className="ipod-back-logo absolute left-1/2 top-[148px] h-[96.7px] w-[85px] -translate-x-1/2" />
               {SHOW_BACK_TITLE && (
                 <div className="ipod-back-etched-title absolute inset-x-6 top-[292px] text-center font-[system-ui] text-[22px] font-light tracking-[0.02em]">
@@ -315,6 +372,9 @@ export function IpodShell() {
                 </div>
               )}
               <div className="mt-auto w-full pt-6">
+                <div className="ipod-back-etched-capacity mx-auto w-fit rounded-sm border border-[#8f2f6d]/25 bg-[#8f2f6d]/10 px-2 py-0.5 text-center text-[10px] font-medium">
+                  8GB
+                </div>
                 <p className="ipod-back-etched-legal mt-3 text-center text-[5px] leading-relaxed">
                   Model A1320 · Riff by Tise in New York City. Assembled in Cursor.
                   <br />
