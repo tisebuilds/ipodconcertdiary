@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-/** Thin dark rim around the glass, concentric with the chassis. */
+/** Thin dark rim around the glass, concentric with the chassis. Radius lives in CSS so it is not dropped by Tailwind scanning. */
 export const LCD_BEZEL_RADIUS_CLASS = "rounded-[18px]";
 
 /**

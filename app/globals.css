@@ -289,8 +289,34 @@ body {
 }
 
 .ipod-screenbox {
+  --ipod-rim-radius: 18px;
+  --ipod-inner-radius: 14px;
   padding: 4px;
   background: #030304;
+  border-radius: var(--ipod-rim-radius);
+  overflow: hidden;
+}
+
+.ipod-screen {
+  border-radius: var(--ipod-inner-radius, 14px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ipod-screen-clip,
+.ipod-now-playing,
+.ipod-now-art,
+.ipod-now-art img,
+.ipod-now-fallback,
+.ipod-now-play {
+  border-radius: var(--ipod-inner-radius, 14px);
+}
+
+.ipod-screen-clip,
+.ipod-now-playing,
+.ipod-now-art,
+.ipod-now-play {
+  overflow: hidden;
 }
 
 .ipod-sheen {
@@ -497,11 +523,14 @@ body {
   }
 
   .ipod-mobile-screen {
-    border-radius: 22px;
+    --ipod-rim-radius: 22px;
+    --ipod-inner-radius: 18px;
+    border-radius: var(--ipod-rim-radius);
   }
 
+  .ipod-mobile-screen .ipod-screen,
   .ipod-mobile-screen > div:first-child {
-    border-radius: 18px;
+    border-radius: var(--ipod-inner-radius);
   }
 
   .ipod-mobile-sheen {
