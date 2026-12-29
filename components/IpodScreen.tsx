@@ -72,13 +72,10 @@ export function IpodScreen({ className }: IpodScreenProps) {
           className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit]"
           style={{
             background: `linear-gradient(
-            118deg,
-            transparent 0%,
-            transparent 24%,
-            rgba(255, 255, 255, 0.08) 34%,
-            rgba(255, 255, 255, 0.26) 46%,
-            rgba(255, 255, 255, 0.07) 56%,
-            transparent 70%
+            128deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.04) 20%,
+            transparent 46%
           )`,
             boxShadow: "inset 0 0 18px rgba(0, 0, 0, 0.35)",
           }}
