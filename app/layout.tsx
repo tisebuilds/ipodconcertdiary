@@ -15,7 +15,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   themeColor: [
     { media: MOBILE_MEDIA_QUERY, color: MOBILE_SURFACE_COLOR },
-    { color: "#ffffff" },
+    { color: "#fff0f7" },
   ],
   width: "device-width",
   initialScale: 1,

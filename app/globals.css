@@ -16,17 +16,25 @@
   --ipod-scrollbar-thumb-hover: #ffffff;
   --ipod-scrollbar-separator: #000000;
   --ipod-body: #ff9ec8;
-  --ipod-body-deep: #e57aaa;
-  --ipod-body-edge: #ffc4de;
-  --ipod-c1: #ffd6e8;
-  --ipod-c2: #ff9ec8;
-  --ipod-c3: #f58bb8;
-  --ipod-c4: #f08bb8;
-  --ipod-c5: #de74a4;
-  --ipod-ring: #f08bb8;
+  --ipod-body-deep: #b8447c;
+  --ipod-body-edge: #ffd0e6;
+  --ipod-c1: #ffe0ef;
+  --ipod-c2: #ffc2de;
+  --ipod-c4: #f07aaf;
+  --ipod-c5: #d85d97;
+  --ipod-c6: #8f2f60;
+  --ipod-ink: #6d2148;
+  --era-glow: #ff9ec8;
+  --era-wash: #ffe6f2;
+  --ipod-page: #fff0f7;
+  --ipod-ring: #f07aaf;
   --ipod-wheel: #f7f7f8;
+  --ipod-wheel-face: #f7f7f8;
   --ipod-wheel-label: #5c5c62;
-  --ipod-wheel-center: #e4e4e8;
+  --ipod-wheel-center: #ececee;
+  --ipod-wheel-center-hover: #f4f4f5;
+  --ipod-wheel-center-active: #e2e2e4;
+  --ipod-wheel-gap: linear-gradient(160deg, var(--ipod-c4), var(--ipod-c5));
   --ipod-wheel-artboard: 176px;
   --ipod-wheel-size: 176px;
   --ipod-tilt-x: 0deg;
@@ -39,7 +47,7 @@
 
 html,
 body {
-  background-color: #ffffff;
+  background-color: var(--ipod-page);
 }
 
 body {
@@ -130,13 +138,13 @@ body {
 .ipod-slice {
   background: linear-gradient(
     90deg,
-    #e57aaa 0%,
-    #f08bb8 12%,
-    #ff9ec8 46%,
-    #f58bb8 78%,
-    #e57aaa 100%
+    var(--ipod-body-deep) 0%,
+    var(--ipod-c5) 12%,
+    var(--ipod-body) 46%,
+    var(--ipod-c4) 78%,
+    var(--ipod-body-deep) 100%
   );
-  box-shadow: inset 0 0 0 1px rgba(255, 214, 232, 0.18);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ipod-c1) 40%, transparent);
 }
 
 .ipod-rail {
@@ -144,10 +152,10 @@ body {
   border-radius: 0;
   background: linear-gradient(
     180deg,
-    #ffc4de 0%,
-    #ff9ec8 18%,
-    #f08bb8 52%,
-    #e57aaa 100%
+    var(--ipod-c2) 0%,
+    var(--ipod-body) 18%,
+    var(--ipod-c4) 52%,
+    var(--ipod-c5) 100%
   );
 }
 
@@ -164,9 +172,9 @@ body {
   transform: rotateY(-90deg);
   background: linear-gradient(
     180deg,
-    #f08bb8 0%,
-    #e57aaa 40%,
-    #c45d90 100%
+    var(--ipod-c4) 0%,
+    var(--ipod-c5) 40%,
+    var(--ipod-body-deep) 100%
   );
 }
 
@@ -175,11 +183,11 @@ body {
   transform: rotateY(90deg);
   background: linear-gradient(
     180deg,
-    #ffe6f1 0%,
-    #ffc4de 14%,
-    #ff9ec8 42%,
-    #f08bb8 74%,
-    #e57aaa 100%
+    var(--ipod-c1) 0%,
+    var(--ipod-body-edge) 14%,
+    var(--ipod-body) 42%,
+    var(--ipod-c4) 74%,
+    var(--ipod-c5) 100%
   );
   box-shadow:
     inset 3px 0 0 rgba(255, 255, 255, 0.42),
@@ -199,11 +207,11 @@ body {
   transform: rotateX(90deg);
   background: linear-gradient(
     90deg,
-    #e57aaa 0%,
-    #ffc4de 18%,
-    #ffd6e8 42%,
-    #ff9ec8 70%,
-    #e57aaa 100%
+    var(--ipod-c5) 0%,
+    var(--ipod-body-edge) 18%,
+    var(--ipod-c1) 42%,
+    var(--ipod-body) 70%,
+    var(--ipod-c5) 100%
   );
 }
 
@@ -212,11 +220,11 @@ body {
   transform: rotateX(-90deg);
   background: linear-gradient(
     90deg,
-    #c45d90 0%,
-    #f08bb8 22%,
-    #ff9ec8 50%,
-    #f08bb8 78%,
-    #c45d90 100%
+    var(--ipod-body-deep) 0%,
+    var(--ipod-c4) 22%,
+    var(--ipod-body) 50%,
+    var(--ipod-c4) 78%,
+    var(--ipod-body-deep) 100%
   );
   box-shadow:
     inset 0 3px 0 rgba(255, 236, 246, 0.32),
@@ -233,11 +241,11 @@ body {
   transform: translate(-50%, 0) translateZ(1.5px);
   background: linear-gradient(
     90deg,
-    #e57aaa 0%,
-    #ffc4de 38%,
-    #fff0f7 52%,
-    #ffd6e8 64%,
-    #f08bb8 100%
+    var(--ipod-c5) 0%,
+    var(--ipod-body-edge) 38%,
+    var(--ipod-c1) 52%,
+    var(--ipod-c2) 64%,
+    var(--ipod-c4) 100%
   );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
@@ -270,15 +278,15 @@ body {
   background:
     linear-gradient(
       180deg,
-      #ffd6e8 0%,
-      #ffc4de 12%,
-      #ff9ec8 48%,
-      #f58bb8 82%,
-      #e57aaa 100%
+      var(--ipod-c1) 0%,
+      var(--ipod-c2) 12%,
+      var(--ipod-body) 48%,
+      var(--ipod-c4) 82%,
+      var(--ipod-c5) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -1px 0 rgba(140, 50, 90, 0.18),
+    inset 0 1px 0 color-mix(in srgb, var(--ipod-c1) 80%, white),
+    inset 0 -1px 0 color-mix(in srgb, var(--ipod-body-deep) 45%, transparent),
     /* Matches the outer drop shadow in shellBackStyle */
     0 30px 60px -15px rgba(0, 0, 0, 0.35);
 }
@@ -290,22 +298,22 @@ body {
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.46) 0%,
-      rgba(255, 255, 255, 0.1) 22%,
+      color-mix(in srgb, var(--ipod-c1) 70%, white) 0%,
+      color-mix(in srgb, var(--ipod-c1) 28%, transparent) 22%,
       transparent 46%
     ),
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.34) 0%,
+      color-mix(in srgb, var(--ipod-body-edge) 55%, transparent) 0%,
       transparent 12%,
       transparent 88%,
-      rgba(255, 255, 255, 0.16) 100%
+      color-mix(in srgb, var(--ipod-c1) 28%, transparent) 100%
     ),
-    linear-gradient(180deg, #ffd0e6 0%, #ff9ec8 48%, #f08bb8 100%);
+    linear-gradient(180deg, var(--ipod-body-edge) 0%, var(--ipod-body) 48%, var(--ipod-c4) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(160, 70, 110, 0.14),
-    inset 10px 0 18px rgba(255, 255, 255, 0.16);
+    inset 0 1px 0 color-mix(in srgb, var(--ipod-c1) 85%, white),
+    inset 0 -1px 0 color-mix(in srgb, var(--ipod-c6) 28%, transparent),
+    inset 10px 0 18px color-mix(in srgb, var(--ipod-c1) 35%, transparent);
   overflow: hidden;
 }
 
@@ -316,6 +324,15 @@ body {
   background: #030304;
   border-radius: var(--ipod-rim-radius);
   overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.ipod-screenbox > :first-child {
+  border-radius: var(--ipod-inner-radius, 14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .ipod-screen {
@@ -383,34 +400,32 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(160deg, var(--ipod-c4), var(--ipod-c5));
+  padding: 9px;
+  background: var(--ipod-wheel-gap);
   box-shadow:
-    inset 0 4px 8px rgba(120, 40, 75, 0.3),
-    inset 0 1px 0 rgba(90, 30, 55, 0.16),
-    inset 0 -1px 0 rgba(255, 236, 244, 0.55),
-    inset 0 0 0 1px rgba(180, 70, 115, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.5);
+    inset 0 2px 5px rgba(0, 0, 0, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .ipod-wheel {
-  background: #f7f7f8;
+  background: var(--ipod-wheel-face);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 0 0 1px rgba(150, 60, 95, 0.18);
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.ipod-wheel-key {
-  color: #5c5c62;
+.ipod-wheel-key,
+.ipod-wheel-label {
+  color: var(--ipod-wheel-label);
   text-shadow: none;
   transition-property: transform, color, filter, opacity;
 }
 
-.ipod-wheel-key:hover {
-  color: #4a4a50;
-}
-
-.ipod-wheel-key:active {
-  color: #3f3f45;
+.ipod-wheel-key:active,
+.ipod-wheel-label:active {
+  color: rgba(60, 60, 66, 0.55);
 }
 
 .ipod-wheel-menu {
@@ -444,26 +459,27 @@ body {
 }
 
 .ipod-wheel-center {
-  background: radial-gradient(circle at 50% 36%, #f4f4f6 0%, #e6e6ea 58%, #d8d8de 100%);
+  background: var(--ipod-wheel-center);
   transform: translate(-50%, -50%);
   box-shadow:
-    inset 0 3px 7px rgba(0, 0, 0, 0.14),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.82),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(0, 0, 0, 0.05);
+    0 0 0 3px #d5d5d8,
+    0 0 0 4px rgba(0, 0, 0, 0.16),
+    inset 0 3px 5px rgba(0, 0, 0, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.95);
   transition-property: transform, background, box-shadow;
 }
 
 .ipod-wheel-center:hover {
-  background: radial-gradient(circle at 50% 36%, #f6f6f8 0%, #e8e8ec 58%, #dbdbe0 100%);
+  background: var(--ipod-wheel-center-hover);
 }
 
 .ipod-wheel-center:active {
-  background: #dcdce0;
-  transform: translate(-50%, -50%) scale(0.97);
+  background: var(--ipod-wheel-center-active);
+  transform: translate(-50%, -50%) scale(0.96);
   box-shadow:
-    inset 0 5px 9px rgba(0, 0, 0, 0.16),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.55);
+    0 0 0 3px #d0d0d4,
+    0 0 0 4px rgba(0, 0, 0, 0.18),
+    inset 0 4px 6px rgba(0, 0, 0, 0.22);
 }
 
 .ipod-flip-hint {
@@ -477,17 +493,12 @@ body {
 
 @layer components {
   .ipod-back-etched-title {
-    color: #8f2f6d;
-    text-shadow: none;
-  }
-
-  .ipod-back-etched-capacity {
-    color: #6f2353;
+    color: var(--ipod-ink);
     text-shadow: none;
   }
 
   .ipod-back-etched-legal {
-    color: #6f2353;
+    color: var(--ipod-ink);
     text-shadow: none;
   }
 }
@@ -508,7 +519,7 @@ body {
   (hover: none) and (pointer: coarse) and (max-height: 500px) {
   html,
   body {
-    background-color: #ffc4de;
+    background-color: var(--ipod-c1);
     min-height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
@@ -544,7 +555,7 @@ body {
         rgba(255, 255, 255, 0.06) 26%,
         transparent 50%
       ),
-      linear-gradient(180deg, #ffd0e6 0%, #ff9ec8 48%, #f08bb8 100%);
+      linear-gradient(180deg, var(--ipod-body-edge) 0%, var(--ipod-body) 48%, var(--ipod-c4) 100%);
     touch-action: manipulation;
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;

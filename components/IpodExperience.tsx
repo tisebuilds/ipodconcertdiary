@@ -44,7 +44,7 @@ export function IpodExperience() {
           <div
             className={cn(
               "ipod-desktop-layout relative z-10 flex min-h-screen items-center justify-center px-3 py-10",
-              venueBackdrop ? "bg-transparent" : "bg-white",
+              venueBackdrop ? "bg-transparent" : "bg-[var(--ipod-page)]",
             )}
           >
             <IpodShell />
