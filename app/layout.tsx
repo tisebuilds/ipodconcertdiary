@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "Tise's Concert Diary",
-  description: "59 shows. 4 years. Every one of them a memory.",
+  description: "76 shows. 5 years. Every one of them a memory.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Tise's Concert Diary",
-    description: "59 shows. 4 years. Every one of them a memory.",
+    description: "76 shows. 5 years. Every one of them a memory.",
     images: ["/og-image.jpg"],
     type: "website",
   },
