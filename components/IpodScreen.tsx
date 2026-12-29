@@ -51,8 +51,8 @@ export function IpodScreen({
       className={cn(
         "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
         flushFrame
-          ? "rounded-[18px] border-0"
-          : "rounded-[14px] border border-white/[0.06]",
+          ? "rounded-[22px] border-0"
+          : "rounded-[18px] border border-white/[0.08]",
         className,
       )}
     >
@@ -76,13 +76,16 @@ export function IpodScreen({
       </div>
       {flushFrame ? null : (
         <div
-          className="pointer-events-none absolute inset-0 z-[2] rounded-[14px]"
+          className="pointer-events-none absolute inset-0 z-[2] rounded-[18px]"
           style={{
             background: `linear-gradient(
-            128deg,
-            rgba(255, 255, 255, 0.14) 0%,
-            rgba(255, 255, 255, 0.04) 20%,
-            transparent 46%
+            118deg,
+            transparent 0%,
+            transparent 24%,
+            rgba(255, 255, 255, 0.08) 34%,
+            rgba(255, 255, 255, 0.26) 46%,
+            rgba(255, 255, 255, 0.07) 56%,
+            transparent 70%
           )`,
             boxShadow: "inset 0 0 18px rgba(0, 0, 0, 0.35)",
           }}

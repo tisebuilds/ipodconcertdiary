@@ -37,8 +37,8 @@ const shellBackStyle: CSSProperties = {
   width: IPOD_SHELL_WIDTH_PX,
   backgroundImage: [
     GRAIN,
-    "radial-gradient(110% 55% at 38% 20%, rgba(255,226,244,0.55), transparent 72%)",
-    "linear-gradient(170deg, #f6b9e1 0%, #f3aadb 50%, #e294c8 100%)",
+    "radial-gradient(110% 55% at 38% 20%, rgba(255,236,246,0.62), transparent 72%)",
+    "linear-gradient(170deg, #fcd6e8 0%, #f4b6d6 50%, #e89ec4 100%)",
   ].join(", "),
   backgroundSize: "120px 120px, auto, auto",
   backgroundBlendMode: "soft-light, normal, normal",
@@ -277,7 +277,7 @@ export function IpodShell() {
               }}
               aria-hidden={flipped}
             >
-              <div className="ipod-glass">
+              <div className="ipod-front-body">
                 <div className="flex h-full flex-col px-[14px] pb-[22px] pt-[20px]">
                   <LcdBezel
                     className="h-[264px] w-full shrink-0"
@@ -286,7 +286,7 @@ export function IpodShell() {
                     <IpodScreen className="h-full w-full" flush={nowPlaying} />
                   </LcdBezel>
                   <div className="flex min-h-0 flex-1 items-center justify-center">
-                    <div className="ipod-wheel-well p-[10px]">
+                    <div className="ipod-wheel-well p-[11px]">
                       <ClickWheel />
                     </div>
                   </div>

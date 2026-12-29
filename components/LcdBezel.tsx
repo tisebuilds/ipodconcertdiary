@@ -20,21 +20,42 @@ export function LcdBezel({ children, className, flush = false }: LcdBezelProps) 
         flush ? "p-0" : "p-[5px]",
         className,
       )}
-      style={flush ? undefined : lcdBezelStyle}
+      style={
+        flush
+          ? {
+              background: "#070709",
+              boxShadow:
+                "0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px rgba(120, 40, 80, 0.18)",
+            }
+          : lcdBezelStyle
+      }
     >
       {children}
       <div
         className={cn(
           "pointer-events-none absolute inset-0 z-[3]",
           LCD_BEZEL_RADIUS_CLASS,
-          flush && "hidden",
         )}
         style={{
-          background: `linear-gradient(
-            128deg,
-            rgba(255, 255, 255, 0.1) 0%,
-            rgba(255, 255, 255, 0.03) 18%,
-            transparent 42%,
+          background: flush
+            ? `linear-gradient(
+            118deg,
+            transparent 0%,
+            transparent 28%,
+            rgba(255, 255, 255, 0.05) 38%,
+            rgba(255, 255, 255, 0.12) 47%,
+            rgba(255, 255, 255, 0.03) 56%,
+            transparent 68%,
+            transparent 100%
+          )`
+            : `linear-gradient(
+            118deg,
+            transparent 0%,
+            transparent 26%,
+            rgba(255, 255, 255, 0.07) 36%,
+            rgba(255, 255, 255, 0.2) 46%,
+            rgba(255, 255, 255, 0.05) 56%,
+            transparent 70%,
             transparent 100%
           )`,
         }}

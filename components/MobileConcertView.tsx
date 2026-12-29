@@ -16,7 +16,7 @@ export function MobileConcertView() {
         <IpodScreen className="h-full w-full" flush={nowPlaying} />
       </LcdBezel>
       <div className="ipod-mobile-wheel flex shrink-0 items-center justify-center">
-        <div className="ipod-wheel-well p-3">
+        <div className="ipod-wheel-well p-[11px]">
           <ClickWheel touch />
         </div>
       </div>

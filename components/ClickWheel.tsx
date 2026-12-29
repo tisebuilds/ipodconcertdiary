@@ -260,13 +260,13 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           )}
           style={{
             background: `
-              radial-gradient(circle at 34% 28%, #4d525b 0%, #3a3e45 42%, #2c3036 100%)
+              radial-gradient(circle at 34% 28%, #ffffff 0%, #f6f6f6 46%, #ececec 100%)
             `,
             boxShadow: `
-              inset -3px -4px 10px rgba(255, 255, 255, 0.08),
-              inset 1px 2px 0 rgba(255, 255, 255, 0.12),
-              inset 5px 8px 18px rgba(0, 0, 0, 0.38),
-              0 1px 0 rgba(255, 255, 255, 0.05)
+              inset -3px -4px 10px rgba(255, 255, 255, 0.7),
+              inset 1px 2px 0 rgba(255, 255, 255, 0.9),
+              inset 5px 8px 16px rgba(0, 0, 0, 0.06),
+              0 1px 0 rgba(255, 255, 255, 0.55)
             `,
           }}
           onPointerDown={onRingPointerDown}
@@ -281,7 +281,7 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute left-1/2 top-[20px] -translate-x-1/2 text-[9px] font-semibold tracking-[0.16em] text-white",
+            "absolute left-1/2 top-[20px] -translate-x-1/2 text-[9px] font-medium tracking-[0.18em] text-[#8e8e8e]",
             "active:-translate-x-1/2 active:translate-y-[3px]",
           )}
           onClick={menuButton}
@@ -295,7 +295,7 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute left-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-white",
+            "absolute left-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-[#8e8e8e]",
             "active:translate-x-[3px] active:-translate-y-1/2",
           )}
           onClick={scrollUp}
@@ -309,7 +309,7 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute right-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-white",
+            "absolute right-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-[#8e8e8e]",
             "active:-translate-x-[3px] active:-translate-y-1/2",
           )}
           onClick={scrollDown}
@@ -323,7 +323,7 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute bottom-[22px] left-1/2 flex -translate-x-1/2 items-center justify-center gap-px text-white",
+            "absolute bottom-[22px] left-1/2 flex -translate-x-1/2 items-center justify-center gap-px text-[#8e8e8e]",
             "active:-translate-x-1/2 active:translate-y-[3px]",
             view !== "nowPlaying" &&
               "cursor-default opacity-35 hover:opacity-35 active:translate-y-0 active:brightness-100",
@@ -339,10 +339,10 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           aria-label="Select"
           data-wheel-center="true"
           className={cn(
-            "select-none touch-manipulation absolute left-1/2 top-1/2 z-10 h-[64px] w-[64px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#050505] shadow-[inset_0_2px_3px_rgba(255,255,255,0.12),inset_0_-4px_8px_rgba(0,0,0,0.55),0_1px_0_rgba(255,255,255,0.08)] transition-[transform,box-shadow]",
+            "select-none touch-manipulation absolute left-1/2 top-1/2 z-10 h-[64px] w-[64px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d8d8d8] shadow-[inset_0_2px_3px_rgba(255,255,255,0.85),inset_0_-4px_8px_rgba(0,0,0,0.12),0_1px_0_rgba(255,255,255,0.7)] transition-[transform,box-shadow]",
             ringEaseRelease,
             "active:duration-[60ms] active:ease-out",
-            "active:scale-[0.94] active:-translate-x-1/2 active:translate-y-[calc(-50%+4px)] active:shadow-[inset_0_8px_14px_rgba(0,0,0,0.55),inset_0_1px_2px_rgba(255,255,255,0.06)]",
+            "active:scale-[0.94] active:-translate-x-1/2 active:translate-y-[calc(-50%+4px)] active:shadow-[inset_0_8px_14px_rgba(0,0,0,0.16),inset_0_1px_2px_rgba(255,255,255,0.45)]",
           )}
           onClick={center}
         />
