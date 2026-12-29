@@ -5,7 +5,7 @@ import { IpodScreen } from "@/components/IpodScreen";
 import { cn } from "@/lib/cn";
 import { MOBILE_SCREEN_OUTER_RADIUS_CLASS } from "@/lib/mobile-screen-frame";
 
-/** Narrow screens: full viewport, same UI without the plastic shell (PRD §7). */
+/** Narrow-screen fallback kept for the same diary UI without the 3D shell. */
 export function MobileConcertView({
   className,
 }: {
@@ -21,7 +21,7 @@ export function MobileConcertView({
       <div className="flex min-h-0 flex-1 flex-col pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))]">
         <div
           className={cn(
-            "mx-auto w-full max-w-md shrink-0 overflow-hidden border border-black/25 bg-black",
+            "mx-auto w-full max-w-md shrink-0 overflow-hidden border border-white/10 bg-black",
             MOBILE_SCREEN_OUTER_RADIUS_CLASS,
           )}
         >
@@ -30,10 +30,9 @@ export function MobileConcertView({
             className="h-[min(377px,max(279px,63dvh))] min-h-0"
           />
         </div>
-        {/* Fills space below the capped screen so the clickwheel sits lower with visible gap */}
         <div className="min-h-5 flex-1" aria-hidden />
       </div>
-      <div className="shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 [--ipod-body:#ffffff]">
+      <div className="shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5">
         <ClickWheel />
       </div>
     </div>

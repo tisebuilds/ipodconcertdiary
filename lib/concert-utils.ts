@@ -1,6 +1,6 @@
 import type { Concert } from "@/types/concert";
 
-export const MENU_YEARS = [2022, 2023, 2024, 2025] as const;
+export const MENU_YEARS = [2025, 2024, 2023, 2022] as const;
 
 /**
  * Public URL for a concert photo under `public/`, or `null` if none.

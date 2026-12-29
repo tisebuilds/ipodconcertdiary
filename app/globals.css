@@ -3,31 +3,30 @@
 @tailwind utilities;
 
 :root {
-  /**
-   * Classic iPod–style UI: SF on Apple (via -apple-system), Segoe on Windows,
-   * Helvetica Neue / system sans elsewhere. Scoped to the LCD via .font-ipod.
-   */
   --font-ipod-ui:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Helvetica, Arial, "Apple Color Emoji",
     "Segoe UI Emoji", sans-serif;
-  --screen-menu: #f5f7fa;
+  --screen-menu: #000000;
   --screen-now: #000000;
-  /* Classic iPod list scrollbar (track / thumb — thumb matches selection blue) */
-  --ipod-scrollbar-track: #c4ceda;
-  --ipod-scrollbar-track-deep: #b0bcc9;
-  --ipod-scrollbar-thumb: #245db3;
-  --ipod-scrollbar-thumb-hover: #1d4f9e;
-  --ipod-scrollbar-separator: #1a1a1a;
-  /* 6th-gen Nano–style anodized magenta aluminum */
-  --ipod-body: #e42d7a;
-  --ipod-body-deep: color-mix(in srgb, var(--ipod-body) 72%, #1a0308);
-  --ipod-body-edge: color-mix(in srgb, var(--ipod-body) 88%, #fff);
-  /* Flat click wheel ring */
-  --ipod-ring: #f0f0f0;
-  /* Click wheel: fixed 172px layout, scaled to --ipod-wheel-size for layout box */
-  --ipod-wheel-artboard: 172px;
-  --ipod-wheel-size: 172px;
+  /* OLED list scrollbar: charcoal track, light thumb matching the selected row */
+  --ipod-scrollbar-track: #2a2b30;
+  --ipod-scrollbar-track-deep: #1e1f23;
+  --ipod-scrollbar-thumb: #d9dbe0;
+  --ipod-scrollbar-thumb-hover: #ffffff;
+  --ipod-scrollbar-separator: #000000;
+  --ipod-body: #f3aadb;
+  --ipod-body-deep: #b86d9c;
+  --ipod-body-edge: #f8c2e6;
+  --ipod-ring: #3a3e45;
+  --ipod-wheel-artboard: 176px;
+  --ipod-wheel-size: 176px;
+  --ipod-tilt-x: 0deg;
+  --ipod-tilt-y: 0deg;
+  --ipod-sheen-x: 28%;
+  --ipod-sheen-y: 18%;
+  --ipod-shadow-x: 0px;
+  --ipod-shadow-y: 28px;
 }
 
 html,
@@ -40,11 +39,9 @@ body {
   min-height: 100vh;
 }
 
-/* Narrow layout (matches IpodExperience max-width: 399px): keep canvas white for overscroll / safe areas */
 @media (max-width: 399px) {
   :root {
-    /* Grow with viewport width and (on tall phones) height so the wheel matches device scale */
-    --ipod-wheel-size: clamp(172px, min(56vw, 22vmax), 236px);
+    --ipod-wheel-size: 168px;
   }
 
   html {
@@ -59,13 +56,19 @@ body {
   }
 }
 
-/* iPod LCD–style vertical scrollbar: pale track, 1px dark rule, sharp blue thumb */
+/* iPod-style vertical scrollbar: persistent track, 1px dark rule, sharp thumb */
 .ipod-screen-scroll {
   /* scroll (not auto): persistent vertical scrollbar so the gutter isn’t an empty strip on overlay OSes */
   overflow-y: scroll;
   scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ipod-scrollbar-thumb) var(--ipod-scrollbar-track);
+}
+
+/* Chrome ignores ::-webkit-scrollbar when these are set, so limit them to other engines. */
+@supports not selector(::-webkit-scrollbar) {
+  .ipod-screen-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ipod-scrollbar-thumb) var(--ipod-scrollbar-track);
+  }
 }
 
 .ipod-screen-scroll::-webkit-scrollbar {
@@ -75,15 +78,15 @@ body {
 .ipod-screen-scroll::-webkit-scrollbar-track {
   background-color: var(--ipod-scrollbar-track);
   background-image: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 1px,
-    rgba(255, 255, 255, 0.12) 1px,
-    rgba(255, 255, 255, 0.12) 2px
-  ),
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0.05) 2px
+    ),
     linear-gradient(
       180deg,
-      #d1dae6 0%,
+      #34363c 0%,
       var(--ipod-scrollbar-track) 45%,
       var(--ipod-scrollbar-track-deep) 100%
     );
@@ -91,7 +94,9 @@ body {
 }
 
 .ipod-screen-scroll::-webkit-scrollbar-thumb {
+  min-height: 24px;
   background-color: var(--ipod-scrollbar-thumb);
+  border-left: 1px solid var(--ipod-scrollbar-separator);
   border-radius: 0;
 }
 
@@ -103,30 +108,279 @@ body {
   background: var(--ipod-scrollbar-track);
 }
 
+.ipod-stage {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.ipod-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--ipod-tilt-x)) rotateY(var(--ipod-tilt-y));
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.ipod-device {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.ipod-slice,
+.ipod-face,
+.ipod-rail {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ipod-slice {
+  background: linear-gradient(
+    90deg,
+    #b86d9c 0%,
+    #d48bb9 12%,
+    #f3aadb 46%,
+    #e294c8 78%,
+    #b86d9c 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 225, 243, 0.12);
+}
+
+.ipod-rail {
+  inset: auto;
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    #f8c2e6 0%,
+    #f3aadb 18%,
+    #d48bb9 52%,
+    #b86d9c 100%
+  );
+}
+
+.ipod-rail-left,
+.ipod-rail-right {
+  top: 32px;
+  width: 40px;
+  height: calc(100% - 64px);
+  transform-origin: center center;
+}
+
+.ipod-rail-left {
+  left: -20px;
+  transform: rotateY(-90deg);
+  background: linear-gradient(
+    180deg,
+    #d48bb9 0%,
+    #b86d9c 40%,
+    #a5628c 100%
+  );
+}
+
+.ipod-rail-right {
+  left: calc(100% - 20px);
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    180deg,
+    #ffe6f6 0%,
+    #f8c2e6 14%,
+    #f3aadb 42%,
+    #d48bb9 74%,
+    #b86d9c 100%
+  );
+  box-shadow:
+    inset 3px 0 0 rgba(255, 255, 255, 0.38),
+    inset -4px 0 8px rgba(80, 10, 40, 0.38);
+}
+
+.ipod-rail-top,
+.ipod-rail-bottom {
+  left: 32px;
+  width: calc(100% - 64px);
+  height: 40px;
+  transform-origin: center center;
+}
+
+.ipod-rail-top {
+  top: -20px;
+  transform: rotateX(90deg);
+  background: linear-gradient(
+    90deg,
+    #b86d9c 0%,
+    #f8c2e6 18%,
+    #fbd5ee 42%,
+    #f3aadb 70%,
+    #b86d9c 100%
+  );
+}
+
+.ipod-rail-bottom {
+  top: calc(100% - 20px);
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    90deg,
+    #a5628c 0%,
+    #d48bb9 22%,
+    #f3aadb 50%,
+    #d48bb9 78%,
+    #a5628c 100%
+  );
+  box-shadow:
+    inset 0 3px 0 rgba(255, 225, 243, 0.28),
+    inset 0 -3px 6px rgba(40, 6, 20, 0.45);
+}
+
+.ipod-side-button {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: 12px;
+  height: 54px;
+  border-radius: 999px;
+  transform: translate(-50%, 0) translateZ(1.5px);
+  background: linear-gradient(
+    90deg,
+    #b86d9c 0%,
+    #f8c2e6 38%,
+    #fff0fa 52%,
+    #fbd5ee 64%,
+    #d48bb9 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(80, 10, 40, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ipod-dock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 18px;
+  border-radius: 5px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, #1a0810 0%, #070306 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 1.5px rgba(255, 225, 243, 0.35);
+}
+
+.ipod-face {
+  pointer-events: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.ipod-face-front {
+  background:
+    linear-gradient(
+      145deg,
+      #fbd5ee 0%,
+      #f8c2e6 8%,
+      #f3aadb 18%,
+      #f3aadb 82%,
+      #d48bb9 92%,
+      #b86d9c 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(80, 10, 40, 0.35);
+}
+
+.ipod-glass {
+  position: absolute;
+  inset: 5px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, #0d0e12 0%, #070709 48%, #08090c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(80, 10, 40, 0.25);
+  overflow: hidden;
+}
+
+.ipod-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    transparent calc(var(--ipod-sheen-x) - 18%),
+    rgba(255, 255, 255, 0.1) calc(var(--ipod-sheen-x) - 4%),
+    rgba(255, 174, 211, 0.08) var(--ipod-sheen-x),
+    transparent calc(var(--ipod-sheen-x) + 16%),
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  z-index: 8;
+}
+
+.ipod-sheen-back {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(var(--ipod-sheen-x) - 22%),
+    rgba(255, 244, 250, 0.16) calc(var(--ipod-sheen-x) - 6%),
+    rgba(255, 250, 252, 0.28) var(--ipod-sheen-x),
+    rgba(255, 228, 240, 0.1) calc(var(--ipod-sheen-x) + 8%),
+    transparent calc(var(--ipod-sheen-x) + 24%),
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  z-index: 8;
+}
+
+.ipod-wheel-well {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 42%, #121318 0%, #070709 70%);
+  box-shadow:
+    inset 0 8px 16px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ipod-flip-hint {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #5c534f;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
 @layer components {
-  /**
-   * iPod back — laser-etched metal: cool-tint primary, warm-muted legal,
-   * dual text-shadow (subtle top highlight / bottom depth) at low opacity.
-   */
   .ipod-back-etched-title {
-    color: color-mix(in srgb, #f8fafc 86%, #a8bed4 14%);
-    text-shadow:
-      0 -0.55px 0 rgba(255, 255, 255, 0.17),
-      0 0.75px 0 rgba(0, 0, 0, 0.3);
+    color: #8f2f6d;
+    text-shadow: none;
   }
 
   .ipod-back-etched-capacity {
-    color: color-mix(in srgb, #faf9f6 72%, #e6dfd4 28%);
-    text-shadow:
-      0 -0.45px 0 rgba(255, 255, 255, 0.14),
-      0 0.65px 0 rgba(0, 0, 0, 0.24);
+    color: #6f2353;
+    text-shadow: none;
   }
 
   .ipod-back-etched-legal {
-    color: rgba(236, 230, 223, 0.4);
-    text-shadow:
-      0 -0.4px 0 rgba(255, 255, 255, 0.1),
-      0 0.55px 0 rgba(0, 0, 0, 0.2);
+    color: #6f2353;
+    text-shadow: none;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ipod-tilt {
+    transition: none;
+  }
+}

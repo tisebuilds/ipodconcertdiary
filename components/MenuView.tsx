@@ -7,7 +7,6 @@ import { AudioMuteButton } from "@/components/AudioMuteButton";
 import { BatteryIcon } from "@/components/BatteryIcon";
 import { useIpod } from "@/components/IpodContext";
 
-/** Filled shuffle (Material-style) — reads clearly at ~14px; avoids stacked strokes muddying the crossing. */
 function ShuffleIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -38,16 +37,16 @@ export function MenuView() {
   ];
 
   return (
-    <div className="flex h-full flex-col bg-[#F5F7FA] text-[#111]">
-      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-[#2a2a2a] bg-gradient-to-b from-[#D1D7E2] to-[#BCC5D3] px-2 py-[5px] text-[11px] font-bold leading-none text-black">
+    <div className="flex h-full flex-col bg-black text-white">
+      <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 px-2 py-[6px] text-[11px] font-semibold leading-none text-white">
         <span className="flex justify-start">
-          <AudioMuteButton />
+          <AudioMuteButton variant="dark" />
         </span>
         <span className="text-center tracking-tight">
           {"Tise's iPod"}
         </span>
         <span className="flex justify-end">
-          <BatteryIcon className="text-[#1E8E3E]" />
+          <BatteryIcon className="text-white/80" />
         </span>
       </div>
       <div className="ipod-screen-scroll min-h-0 flex-1">
@@ -58,20 +57,20 @@ export function MenuView() {
               key={row.label === "Shuffle" ? "shuffle" : row.label}
               type="button"
               className={cn(
-                "flex w-full cursor-pointer items-center justify-between border-b border-black/[0.07] px-2.5 py-1.5 text-left font-inherit transition-[background,filter,box-shadow] duration-150 ease-out max-[399px]:min-h-[48px] max-[399px]:py-2.5",
+                "flex w-full cursor-pointer items-center justify-between border-b border-white/[0.06] px-2.5 py-1.5 text-left font-inherit transition-[background,color] duration-150 ease-out",
                 selected
-                  ? "bg-gradient-to-b from-[#4B89D6] to-[#245DB3] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_0_0_1px_rgba(255,255,255,0.12),0_2px_10px_rgba(36,93,179,0.28)] hover:brightness-[1.03] active:brightness-[0.97]"
-                  : "bg-transparent shadow-none hover:bg-black/[0.04] active:bg-black/[0.07]",
+                  ? "bg-white text-black"
+                  : "bg-transparent text-white hover:bg-white/[0.06] active:bg-white/[0.1]",
               )}
               onClick={() => menuRowActivate(i)}
             >
-              <span className="text-[12px] font-bold leading-tight tracking-tight">
+              <span className="text-[12px] font-semibold leading-tight tracking-tight">
                 {row.label}
               </span>
               <span
                 className={cn(
-                  "flex items-center gap-1 text-[11px] font-bold tabular-nums",
-                  selected ? "text-white" : "text-[#111]",
+                  "flex items-center gap-1 text-[11px] font-semibold tabular-nums",
+                  selected ? "text-black" : "text-white/70",
                 )}
               >
                 {row.label === "Shuffle" ? (

@@ -9,7 +9,7 @@ export function AudioMuteButton({
   variant = "light",
 }: {
   className?: string;
-  /** Light: gray chrome headers. Dark: Now Playing bar. */
+  /** Light: gray chrome headers. Dark: OLED / Now Playing. */
   variant?: "light" | "dark";
 }) {
   const [muted, setMuted] = useState(false);
@@ -29,7 +29,7 @@ export function AudioMuteButton({
 
   const iconClass =
     variant === "dark"
-      ? "text-white/85 hover:text-white"
+      ? "text-white/80 hover:text-white"
       : "text-[#111]/55 hover:text-[#111]/85";
 
   return (
@@ -38,7 +38,7 @@ export function AudioMuteButton({
       onClick={toggle}
       className={cn(
         "flex h-5 w-5 shrink-0 items-center justify-center rounded-sm transition-colors",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#4B89D6]",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70",
         iconClass,
         className,
       )}
