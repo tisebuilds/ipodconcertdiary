@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
-import { MOBILE_SCREEN_OUTER_RADIUS_CLASS } from "@/lib/mobile-screen-frame";
 import { ConcertListView } from "@/components/ConcertListView";
 import { MenuView } from "@/components/MenuView";
 import { NowPlayingView } from "@/components/NowPlayingView";
@@ -10,8 +9,6 @@ import { useIpod } from "@/components/IpodContext";
 
 type IpodScreenProps = {
   className?: string;
-  /** When true, no inner bezel — use when the screen is already inside a framed card (e.g. mobile). */
-  embedded?: boolean;
   /** Now Playing fills the OLED with no second rounded frame. */
   flush?: boolean;
 };
@@ -20,7 +17,6 @@ const ease = [0.25, 0.9, 0.35, 1] as const;
 
 export function IpodScreen({
   className,
-  embedded = false,
   flush = false,
 }: IpodScreenProps) {
   const { view, transitionDir } = useIpod();
@@ -55,12 +51,8 @@ export function IpodScreen({
       className={cn(
         "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
         flushFrame
-          ? embedded
-            ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
-            : "rounded-[18px] border-0"
-          : embedded
-            ? cn("border-0", MOBILE_SCREEN_OUTER_RADIUS_CLASS)
-            : "rounded-[14px] border border-white/[0.06]",
+          ? "rounded-[18px] border-0"
+          : "rounded-[14px] border border-white/[0.06]",
         className,
       )}
     >
@@ -84,10 +76,7 @@ export function IpodScreen({
       </div>
       {flushFrame ? null : (
         <div
-          className={cn(
-            "pointer-events-none absolute inset-0 z-[2]",
-            embedded ? MOBILE_SCREEN_OUTER_RADIUS_CLASS : "rounded-[14px]",
-          )}
+          className="pointer-events-none absolute inset-0 z-[2] rounded-[14px]"
           style={{
             background: `linear-gradient(
             128deg,

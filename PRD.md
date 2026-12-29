@@ -205,10 +205,7 @@ The iPod shell is a fixed-size device designed for desktop. On smaller screens:
 | Breakpoint | Behavior |
 |---|---|
 | ≥ 600px | Full iPod shell, centered |
-| < 600px | Shell scales down via `transform: scale()` to fit viewport, maintaining proportions |
-| < 400px | Shell hidden; fallback to a simplified full-screen Now Playing view (no shell, no wheel — tap-based navigation) |
-
-The fallback mobile view is not a design priority for v1 — the iPod shell at scale looks fine on most phones in landscape.
+| < 600px, or a touch phone in landscape (max-height 500px) | No shell or page background. The iPod's front surface and click wheel fill the viewport. Sideways phones place the screen beside the wheel. |
 
 ---
 
