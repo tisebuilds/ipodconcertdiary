@@ -52,7 +52,7 @@ export function ConcertListView() {
     yearFilter === "all" ? "All Concerts" : String(yearFilter);
 
   return (
-    <div className="flex h-full flex-col bg-black text-white">
+    <div className="ipod-screen-clip flex h-full flex-col bg-black text-white">
       <div className="ipod-status-bar grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-white/10 px-2 py-[6px] text-[11px] font-semibold leading-none text-white">
         <span className="flex justify-start">
           <AudioMuteButton variant="dark" />

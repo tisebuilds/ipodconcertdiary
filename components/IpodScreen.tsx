@@ -44,12 +44,12 @@ export function IpodScreen({ className }: IpodScreenProps) {
   return (
     <div
       className={cn(
-        "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
+        "ipod-screen relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
         "rounded-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
         className,
       )}
     >
-      <div className="relative z-0 flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="ipod-screen-clip relative z-0 flex min-h-0 flex-1 flex-col overflow-hidden">
         <AnimatePresence initial={false} custom={transitionDir} mode="sync">
           <motion.div
             key={view}
@@ -59,7 +59,7 @@ export function IpodScreen({ className }: IpodScreenProps) {
             animate="center"
             exit="exit"
             transition={{ duration, ease }}
-            className="absolute inset-0 flex min-h-0 flex-col font-ipod"
+            className="ipod-screen-clip absolute inset-0 flex min-h-0 flex-col font-ipod"
           >
             {view === "menu" ? <MenuView /> : null}
             {view === "list" ? <ConcertListView /> : null}
@@ -69,7 +69,7 @@ export function IpodScreen({ className }: IpodScreenProps) {
       </div>
       {nowPlaying ? null : (
         <div
-          className="pointer-events-none absolute inset-0 z-[2] rounded-[14px]"
+          className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit]"
           style={{
             background: `linear-gradient(
             128deg,
