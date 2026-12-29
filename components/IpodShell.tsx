@@ -312,12 +312,12 @@ export function IpodShell() {
                 className="ipod-back-camera pointer-events-none absolute left-[22px] top-[22px] z-10 flex h-[59px] w-[29px] flex-col items-center justify-between rounded-full pb-[11.5px] pt-[3px]"
                 style={{
                   background:
-                    "linear-gradient(135deg, #f0aad9 0%, #e398cb 55%, #d487bb 100%)",
+                    "linear-gradient(135deg, var(--ipod-c1) 0%, var(--ipod-body) 55%, var(--ipod-c4) 100%)",
                   boxShadow: [
-                    "inset 1px 1.5px 2.5px rgba(255,234,247,0.9)",
-                    "inset -1.5px -2px 3.5px rgba(141,74,117,0.45)",
-                    "0.75px 1px 2px rgba(141,74,117,0.45)",
-                    "2.5px 3.5px 7px rgba(110,25,80,0.3)",
+                    "inset 1px 1.5px 2.5px color-mix(in srgb, var(--ipod-c1) 90%, white)",
+                    "inset -1.5px -2px 3.5px color-mix(in srgb, var(--ipod-body-deep) 45%, transparent)",
+                    "0.75px 1px 2px color-mix(in srgb, var(--ipod-c5) 45%, transparent)",
+                    "2.5px 3.5px 7px color-mix(in srgb, var(--ipod-body-deep) 30%, transparent)",
                   ].join(", "),
                 }}
                 aria-hidden
@@ -326,12 +326,12 @@ export function IpodShell() {
                   className="flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-full"
                   style={{
                     background:
-                      "conic-gradient(from 200deg, #fbd5ee, #f3aadb 20%, #ffeaf7 35%, #e294c8 55%, #b86d9c 75%, #e294c8 90%, #fbd5ee)",
+                      "conic-gradient(from 200deg, var(--ipod-c1), var(--ipod-body) 20%, var(--ipod-c2) 35%, var(--ipod-c4) 55%, var(--ipod-body-deep) 75%, var(--ipod-c4) 90%, var(--ipod-c1))",
                     boxShadow: [
-                      "inset 0.5px 0.5px 0 rgba(255,240,250,0.9)",
-                      "0 0 0 0.5px rgba(110,25,80,0.55)",
-                      "0.5px 0.75px 0 #a5628c",
-                      "1.5px 2.5px 3.5px rgba(90,20,65,0.55)",
+                      "inset 0.5px 0.5px 0 color-mix(in srgb, var(--ipod-c1) 90%, white)",
+                      "0 0 0 0.5px color-mix(in srgb, var(--ipod-body-deep) 55%, transparent)",
+                      "0.5px 0.75px 0 var(--ipod-c5)",
+                      "1.5px 2.5px 3.5px color-mix(in srgb, var(--ipod-body-deep) 55%, transparent)",
                     ].join(", "),
                   }}
                 >
@@ -359,8 +359,8 @@ export function IpodShell() {
                   </span>
                 </span>
                 <span
-                  className="h-[3px] w-[3px] rounded-full bg-[#8d4a75]"
-                  style={{ boxShadow: "0.5px 0.5px 0.5px rgba(255,230,245,0.7)" }}
+                  className="h-[3px] w-[3px] rounded-full bg-[var(--ipod-body-deep)]"
+                  style={{ boxShadow: "0.5px 0.5px 0.5px color-mix(in srgb, var(--ipod-c1) 70%, transparent)" }}
                 />
               </div>
 
