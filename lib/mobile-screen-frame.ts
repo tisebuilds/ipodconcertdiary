@@ -1,2 +1,6 @@
-/** Mobile black card + embedded screen share this so motion layers clip reliably. */
-export const MOBILE_SCREEN_OUTER_RADIUS_CLASS = "rounded-3xl";
+/** Viewports that get the fullscreen, shell-less iPod. Keep in sync with app/globals.css. */
+export const MOBILE_MEDIA_QUERY =
+  "(max-width: 599.98px), (hover: none) and (pointer: coarse) and (max-height: 500px)";
+
+/** Top of the front glass, shared by the mobile page, overscroll, and theme color. */
+export const MOBILE_SURFACE_COLOR = "#0d0e12";

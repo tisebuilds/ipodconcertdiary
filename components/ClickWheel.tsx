@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import { useIpod } from "@/components/IpodContext";
 
@@ -74,7 +74,15 @@ function pointerAngle(
   return Math.atan2(y, x);
 }
 
-export function ClickWheel() {
+type ClickWheelProps = {
+  /** Mobile: spin from anywhere on the ring, larger invisible hit areas, responsive sizing. */
+  touch?: boolean;
+};
+
+/** Finger travel before a press that began on a ring button becomes a spin. */
+const TOUCH_SPIN_SLOP_PX = 10;
+
+export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
   const {
     menuButton,
     scrollUp,
@@ -84,7 +92,15 @@ export function ClickWheel() {
     view,
   } = useIpod();
   const ringRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ lastAngle: number; accum: number } | null>(null);
+  const dragRef = useRef<{
+    lastAngle: number;
+    accum: number;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    pending: boolean;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
 
   const onPlayRing = () => {
     if (view === "nowPlaying") playPause();
@@ -123,16 +139,33 @@ export function ClickWheel() {
     return () => el.removeEventListener("wheel", onWheel);
   }, [scrollDown, scrollUp]);
 
+  useEffect(() => {
+    const el = ringRef.current;
+    if (!touch || !el) return;
+    const block = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault();
+    };
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => el.removeEventListener("touchmove", block);
+  }, [touch]);
+
   const onRingPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const target = e.target as HTMLElement;
-    if (target.closest("button")) return;
+    const button = target.closest("button");
+    suppressClickRef.current = false;
+    if (button && (!touch || button.dataset.wheelCenter)) return;
     const el = ringRef.current;
     if (!el) return;
-    el.setPointerCapture(e.pointerId);
+    if (touch && dragRef.current) return;
+    if (!button) el.setPointerCapture(e.pointerId);
     dragRef.current = {
       lastAngle: pointerAngle(el, e.clientX, e.clientY),
       accum: 0,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      pending: Boolean(button),
     };
   };
 
@@ -140,6 +173,19 @@ export function ClickWheel() {
     const drag = dragRef.current;
     const el = ringRef.current;
     if (!drag || !el) return;
+    if (touch && e.pointerId !== drag.pointerId) return;
+    if (drag.pending) {
+      const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+      if (moved < TOUCH_SPIN_SLOP_PX) return;
+      // A mouse released elsewhere would leave a stale press behind.
+      if (e.pointerType === "mouse" && e.buttons === 0) {
+        dragRef.current = null;
+        return;
+      }
+      drag.pending = false;
+      suppressClickRef.current = true;
+      el.setPointerCapture(e.pointerId);
+    }
     const angle = pointerAngle(el, e.clientX, e.clientY);
     let delta = angle - drag.lastAngle;
     if (delta > Math.PI) delta -= Math.PI * 2;
@@ -159,11 +205,26 @@ export function ClickWheel() {
 
   const endDrag = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
+    if (touch && e.pointerId !== dragRef.current.pointerId) return;
     dragRef.current = null;
+    if (suppressClickRef.current) {
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 400);
+    }
     if (ringRef.current?.hasPointerCapture(e.pointerId)) {
       ringRef.current.releasePointerCapture(e.pointerId);
     }
   };
+
+  const onRingClickCapture = (e: MouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    suppressClickRef.current = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const hitArea = touch ? "ipod-wheel-hit" : undefined;
 
   const ringEaseRelease = "duration-[200ms] ease-[cubic-bezier(0.34,1.45,0.64,1)]";
 
@@ -172,8 +233,9 @@ export function ClickWheel() {
     "duration-[200ms] ease-[cubic-bezier(0.34,1.45,0.64,1)] " +
     "active:duration-[60ms] active:ease-out active:brightness-[0.82]";
 
-  const wheelScale =
-    "scale(calc(var(--ipod-wheel-size, 176px) / var(--ipod-wheel-artboard, 176px)))";
+  const wheelScale = touch
+    ? "scale(tan(atan2(var(--ipod-wheel-size), var(--ipod-wheel-artboard, 176px))))"
+    : "scale(calc(var(--ipod-wheel-size, 176px) / var(--ipod-wheel-artboard, 176px)))";
 
   return (
     <div
@@ -184,7 +246,7 @@ export function ClickWheel() {
       }}
     >
       <div
-        className="relative h-[176px] w-[176px] origin-center will-change-transform"
+        className="relative h-[176px] w-[176px] shrink-0 origin-center will-change-transform"
         style={{
           transform: wheelScale,
         }}
@@ -211,12 +273,14 @@ export function ClickWheel() {
           onPointerMove={onRingPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onClickCapture={touch ? onRingClickCapture : undefined}
         >
         <button
           type="button"
           aria-label="Menu"
           className={cn(
             segmentPress,
+            hitArea,
             "absolute left-1/2 top-[20px] -translate-x-1/2 text-[9px] font-semibold tracking-[0.16em] text-white",
             "active:-translate-x-1/2 active:translate-y-[3px]",
           )}
@@ -230,6 +294,7 @@ export function ClickWheel() {
           aria-label="Previous"
           className={cn(
             segmentPress,
+            hitArea,
             "absolute left-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-white",
             "active:translate-x-[3px] active:-translate-y-1/2",
           )}
@@ -243,6 +308,7 @@ export function ClickWheel() {
           aria-label="Next"
           className={cn(
             segmentPress,
+            hitArea,
             "absolute right-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-white",
             "active:-translate-x-[3px] active:-translate-y-1/2",
           )}
@@ -256,6 +322,7 @@ export function ClickWheel() {
           aria-label="Play or pause"
           className={cn(
             segmentPress,
+            hitArea,
             "absolute bottom-[22px] left-1/2 flex -translate-x-1/2 items-center justify-center gap-px text-white",
             "active:-translate-x-1/2 active:translate-y-[3px]",
             view !== "nowPlaying" &&
@@ -270,6 +337,7 @@ export function ClickWheel() {
         <button
           type="button"
           aria-label="Select"
+          data-wheel-center="true"
           className={cn(
             "select-none touch-manipulation absolute left-1/2 top-1/2 z-10 h-[64px] w-[64px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#050505] shadow-[inset_0_2px_3px_rgba(255,255,255,0.12),inset_0_-4px_8px_rgba(0,0,0,0.55),0_1px_0_rgba(255,255,255,0.08)] transition-[transform,box-shadow]",
             ringEaseRelease,

@@ -9,12 +9,13 @@ import type { Concert } from "@/types/concert";
 type Props = {
   concert: Concert | null;
   active: boolean;
+  className?: string;
 };
 
 /**
  * Full-viewport blurred concert imagery while playback is running — reads as “still at the show.”
  */
-export function ConcertVenueBackdrop({ concert, active }: Props) {
+export function ConcertVenueBackdrop({ concert, active, className }: Props) {
   const src = concert ? concertPhotoSrc(concert.photo) : null;
   const [broken, setBroken] = useState(false);
 
@@ -29,6 +30,7 @@ export function ConcertVenueBackdrop({ concert, active }: Props) {
       className={cn(
         "pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-700 ease-out motion-reduce:transition-none",
         active ? "opacity-100" : "opacity-0",
+        className,
       )}
       aria-hidden
     >

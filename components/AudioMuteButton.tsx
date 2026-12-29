@@ -37,7 +37,7 @@ export function AudioMuteButton({
       type="button"
       onClick={toggle}
       className={cn(
-        "flex h-5 w-5 shrink-0 items-center justify-center rounded-sm transition-colors",
+        "ipod-mute flex h-5 w-5 shrink-0 items-center justify-center rounded-sm transition-colors",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70",
         iconClass,
         className,

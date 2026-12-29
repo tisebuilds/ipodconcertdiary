@@ -86,17 +86,17 @@ export function NowPlayingView() {
         )}
       </button>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-end p-2">
+      <div className="ipod-now-top pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-end p-2">
         <span className="pointer-events-auto">
           <AudioMuteButton variant="dark" />
         </span>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/78 to-transparent px-3 pb-3 pt-16">
-        <div className="text-[13px] font-bold leading-tight text-white">
+      <div className="ipod-now-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black via-black/78 to-transparent px-3 pb-3 pt-16">
+        <div className="ipod-now-title text-[13px] font-bold leading-tight text-white">
           {title}
         </div>
-        <div className="mt-0.5 text-[10px] font-normal text-white/55">
+        <div className="ipod-now-subtitle mt-0.5 text-[10px] font-normal text-white/55">
           {subtitle}
         </div>
         <div className="mt-2">
@@ -108,11 +108,11 @@ export function NowPlayingView() {
         </div>
         <div className="mt-2 flex items-center justify-between">
           {!isPlaying ? (
-            <div className="text-[8px] text-white/40">Paused</div>
+            <div className="ipod-now-small text-[8px] text-white/40">Paused</div>
           ) : (
             <span />
           )}
-          <span className="rounded-full bg-white/12 px-2 py-[2px] text-[9px] tracking-[0.18em] text-white/70">
+          <span className="ipod-now-small rounded-full bg-white/12 px-2 py-[2px] text-[9px] tracking-[0.18em] text-white/70">
             •••
           </span>
         </div>

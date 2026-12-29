@@ -19,7 +19,7 @@ export function ProgressBar({
   const pct = Math.min(100, Math.max(0, progress * 100));
 
   return (
-    <div className="flex items-center gap-1.5 text-[8px] tabular-nums text-white/70">
+    <div className="ipod-progress flex items-center gap-1.5 text-[8px] tabular-nums text-white/70">
       <span>{formatTrackTime(elapsedSec)}</span>
       <div className="relative h-[2px] min-w-0 flex-1 overflow-hidden rounded-full bg-white/20">
         <div
