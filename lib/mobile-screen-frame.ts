@@ -3,4 +3,4 @@ export const MOBILE_MEDIA_QUERY =
   "(max-width: 599.98px), (hover: none) and (pointer: coarse) and (max-height: 500px)";
 
 /** Top of the front glass, shared by the mobile page, overscroll, and theme color. */
-export const MOBILE_SURFACE_COLOR = "#0d0e12";
+export const MOBILE_SURFACE_COLOR = "#080808";
