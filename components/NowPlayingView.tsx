@@ -29,7 +29,7 @@ export function NowPlayingView() {
 
   if (!currentConcert) {
     return (
-      <div className="flex h-full items-center justify-center bg-black text-[11px] text-white/50">
+      <div className="ipod-now-playing flex h-full items-center justify-center bg-black text-[11px] text-white/50">
         No concerts
       </div>
     );
@@ -49,17 +49,17 @@ export function NowPlayingView() {
   const subtitle = highlightSong || artist;
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-black text-white">
+    <div className="ipod-now-playing relative flex h-full flex-col overflow-hidden bg-black text-white">
       <button
         type="button"
-        className="absolute inset-0 z-0 cursor-pointer border-0 bg-transparent p-0"
+        className="ipod-now-play absolute inset-0 z-0 cursor-pointer border-0 bg-transparent p-0"
         onClick={playPause}
         aria-label={isPlaying ? "Pause" : "Play"}
       >
         {showArt && photoSrc ? (
           <div
             key={`art-${currentConcert.id}:${photoSrc}`}
-            className="absolute inset-0 h-full w-full bg-black"
+            className="ipod-now-art absolute inset-0 h-full w-full bg-black"
           >
             {/* Local /public assets; Next/Image inside motion scale can paint blank in WebKit */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -76,7 +76,7 @@ export function NowPlayingView() {
         ) : (
           <div
             key={`emoji-${currentConcert.id}`}
-            className="absolute inset-0 flex h-full w-full items-center justify-center"
+            className="ipod-now-fallback absolute inset-0 flex h-full w-full items-center justify-center"
             style={{ background: bg }}
           >
             <span className="select-none text-[56px] leading-none">

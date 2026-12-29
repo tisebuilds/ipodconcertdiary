@@ -9,19 +9,14 @@ import { useIpod } from "@/components/IpodContext";
 
 type IpodScreenProps = {
   className?: string;
-  /** Now Playing fills the OLED with no second rounded frame. */
-  flush?: boolean;
 };
 
 const ease = [0.25, 0.9, 0.35, 1] as const;
 
-export function IpodScreen({
-  className,
-  flush = false,
-}: IpodScreenProps) {
+export function IpodScreen({ className }: IpodScreenProps) {
   const { view, transitionDir } = useIpod();
   const reduceMotion = useReducedMotion();
-  const flushFrame = flush || view === "nowPlaying";
+  const nowPlaying = view === "nowPlaying";
 
   const duration =
     reduceMotion ? 0 : transitionDir === "forward" ? 0.22 : 0.2;
@@ -49,14 +44,12 @@ export function IpodScreen({
   return (
     <div
       className={cn(
-        "relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
-        flushFrame
-          ? "rounded-[22px] border-0"
-          : "rounded-[18px] border border-white/[0.08]",
+        "ipod-screen relative flex min-h-0 shrink-0 flex-col overflow-hidden bg-black",
+        "rounded-[14px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
         className,
       )}
     >
-      <div className="relative z-0 flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="ipod-screen-clip relative z-0 flex min-h-0 flex-1 flex-col overflow-hidden">
         <AnimatePresence initial={false} custom={transitionDir} mode="sync">
           <motion.div
             key={view}
@@ -66,7 +59,7 @@ export function IpodScreen({
             animate="center"
             exit="exit"
             transition={{ duration, ease }}
-            className="absolute inset-0 flex min-h-0 flex-col font-ipod"
+            className="ipod-screen-clip absolute inset-0 flex min-h-0 flex-col font-ipod"
           >
             {view === "menu" ? <MenuView /> : null}
             {view === "list" ? <ConcertListView /> : null}
@@ -74,9 +67,9 @@ export function IpodScreen({
           </motion.div>
         </AnimatePresence>
       </div>
-      {flushFrame ? null : (
+      {nowPlaying ? null : (
         <div
-          className="pointer-events-none absolute inset-0 z-[2] rounded-[18px]"
+          className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit]"
           style={{
             background: `linear-gradient(
             118deg,

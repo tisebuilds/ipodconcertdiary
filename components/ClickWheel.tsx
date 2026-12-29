@@ -4,21 +4,27 @@ import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/cn";
 import { useIpod } from "@/components/IpodContext";
 
-/** Shared 24×24 frame; all media glyphs sit in y=6..18 (12px) for optical alignment. */
-const WHEEL_MEDIA_ICON =
-  "pointer-events-none h-[0.9rem] w-[0.9rem] shrink-0";
-
 function SkipBackIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 24 24"
+      viewBox="0 0 24 16"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="geometricPrecision"
       aria-hidden
     >
-      <rect x="4" y="6" width="2" height="12" rx="0.5" />
-      <path d="M9 12 15 7 15 17 9 12zM16 12 22 7 22 17 16 12z" />
+      <rect x="0" y="0" width="3" height="16" rx="0.8" />
+      <g
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M13.2 1.1 4.8 8l8.4 6.9Z" />
+        <path d="M23.2 1.1 14.8 8l8.4 6.9Z" />
+      </g>
     </svg>
   );
 }
@@ -27,13 +33,23 @@ function SkipForwardIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 24 24"
+      viewBox="0 0 24 16"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="geometricPrecision"
       aria-hidden
     >
-      <path d="M15 12 9 7 9 17 15 12zM9 12 3 7 3 17 9 12z" />
-      <rect x="18" y="6" width="2" height="12" rx="0.5" />
+      <g
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M.8 1.1 9.2 8l-8.4 6.9Z" />
+        <path d="M10.8 1.1 19.2 8l-8.4 6.9Z" />
+      </g>
+      <rect x="21" y="0" width="3" height="16" rx="0.8" />
     </svg>
   );
 }
@@ -42,14 +58,21 @@ function PlayPauseIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 32 16"
+      viewBox="0 0 30 16"
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="geometricPrecision"
       aria-hidden
     >
-      <path d="M1.2 1.4 12.4 8 1.2 14.6Z" />
-      <rect x="17.2" y="1.6" width="3.4" height="12.8" rx="0.7" />
-      <rect x="23.4" y="1.6" width="3.4" height="12.8" rx="0.7" />
+      <path
+        d="M1 1.1 13.2 8 1 14.9Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <rect x="17.4" y="0.4" width="4.4" height="15.2" rx="1" />
+      <rect x="25.2" y="0.4" width="4.4" height="15.2" rx="1" />
     </svg>
   );
 }
@@ -229,9 +252,9 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
   const ringEaseRelease = "duration-[200ms] ease-[cubic-bezier(0.34,1.45,0.64,1)]";
 
   const segmentPress =
-    "select-none touch-manipulation transition-[transform,filter] hover:opacity-90 " +
+    "ipod-wheel-key select-none touch-manipulation transition-[transform,color] " +
     "duration-[200ms] ease-[cubic-bezier(0.34,1.45,0.64,1)] " +
-    "active:duration-[60ms] active:ease-out active:brightness-[0.82]";
+    "active:duration-[60ms] active:ease-out";
 
   const wheelScale = touch
     ? "scale(tan(atan2(var(--ipod-wheel-size), var(--ipod-wheel-artboard, 176px))))"
@@ -254,21 +277,10 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
         <div
           ref={ringRef}
           className={cn(
-            "absolute inset-0 origin-center rounded-full transition-transform touch-none",
+            "ipod-wheel absolute inset-0 origin-center rounded-full transition-transform touch-none",
             ringEaseRelease,
             "has-[button:active]:scale-[0.981] has-[button:active]:duration-[60ms] has-[button:active]:ease-out",
           )}
-          style={{
-            background: `
-              radial-gradient(circle at 34% 28%, #ffffff 0%, #f6f6f6 46%, #ececec 100%)
-            `,
-            boxShadow: `
-              inset -3px -4px 10px rgba(255, 255, 255, 0.7),
-              inset 1px 2px 0 rgba(255, 255, 255, 0.9),
-              inset 5px 8px 16px rgba(0, 0, 0, 0.06),
-              0 1px 0 rgba(255, 255, 255, 0.55)
-            `,
-          }}
           onPointerDown={onRingPointerDown}
           onPointerMove={onRingPointerMove}
           onPointerUp={endDrag}
@@ -281,7 +293,7 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute left-1/2 top-[20px] -translate-x-1/2 text-[9px] font-medium tracking-[0.18em] text-[#8e8e8e]",
+            "ipod-wheel-menu absolute left-1/2 top-[20px] -translate-x-1/2",
             "active:-translate-x-1/2 active:translate-y-[3px]",
           )}
           onClick={menuButton}
@@ -295,12 +307,12 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute left-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-[#8e8e8e]",
+            "absolute left-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center",
             "active:translate-x-[3px] active:-translate-y-1/2",
           )}
           onClick={scrollUp}
         >
-          <SkipBackIcon className={WHEEL_MEDIA_ICON} />
+          <SkipBackIcon className="ipod-wheel-icon pointer-events-none shrink-0" />
         </button>
 
         <button
@@ -309,12 +321,12 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute right-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center text-[#8e8e8e]",
+            "absolute right-[22px] top-1/2 flex -translate-y-1/2 items-center justify-center",
             "active:-translate-x-[3px] active:-translate-y-1/2",
           )}
           onClick={scrollDown}
         >
-          <SkipForwardIcon className={WHEEL_MEDIA_ICON} />
+          <SkipForwardIcon className="ipod-wheel-icon pointer-events-none shrink-0" />
         </button>
 
         <button
@@ -323,15 +335,15 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           className={cn(
             segmentPress,
             hitArea,
-            "absolute bottom-[22px] left-1/2 flex -translate-x-1/2 items-center justify-center gap-px text-[#8e8e8e]",
+            "absolute bottom-[22px] left-1/2 flex -translate-x-1/2 items-center justify-center gap-px",
             "active:-translate-x-1/2 active:translate-y-[3px]",
             view !== "nowPlaying" &&
-              "cursor-default opacity-35 hover:opacity-35 active:translate-y-0 active:brightness-100",
+              "cursor-default opacity-35 hover:opacity-35 active:translate-y-0",
           )}
           onClick={onPlayRing}
           disabled={view !== "nowPlaying"}
         >
-          <PlayPauseIcon className="pointer-events-none h-[0.85rem] w-[1.7rem] shrink-0" />
+          <PlayPauseIcon className="ipod-wheel-icon ipod-wheel-icon-play pointer-events-none shrink-0" />
         </button>
 
         <button
@@ -339,10 +351,9 @@ export function ClickWheel({ touch = false }: ClickWheelProps = {}) {
           aria-label="Select"
           data-wheel-center="true"
           className={cn(
-            "select-none touch-manipulation absolute left-1/2 top-1/2 z-10 h-[64px] w-[64px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d8d8d8] shadow-[inset_0_2px_3px_rgba(255,255,255,0.85),inset_0_-4px_8px_rgba(0,0,0,0.12),0_1px_0_rgba(255,255,255,0.7)] transition-[transform,box-shadow]",
+            "ipod-wheel-center select-none touch-manipulation absolute left-1/2 top-1/2 z-10 h-[64px] w-[64px] rounded-full",
             ringEaseRelease,
             "active:duration-[60ms] active:ease-out",
-            "active:scale-[0.94] active:-translate-x-1/2 active:translate-y-[calc(-50%+4px)] active:shadow-[inset_0_8px_14px_rgba(0,0,0,0.16),inset_0_1px_2px_rgba(255,255,255,0.45)]",
           )}
           onClick={center}
         />

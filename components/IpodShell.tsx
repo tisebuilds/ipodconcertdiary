@@ -10,7 +10,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { ClickWheel } from "@/components/ClickWheel";
-import { useIpod } from "@/components/IpodContext";
 import { IpodScreen } from "@/components/IpodScreen";
 import { LcdBezel } from "@/components/LcdBezel";
 import { cn } from "@/lib/cn";
@@ -132,8 +131,6 @@ function ChassisVolume() {
 export function IpodShell() {
   const scale = useShellScale();
   const reduceMotion = useReducedMotion();
-  const { view } = useIpod();
-  const nowPlaying = view === "nowPlaying";
   const stageRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(false);
   const [flipInteractionCount, setFlipInteractionCount] = useState(0);
@@ -279,11 +276,8 @@ export function IpodShell() {
             >
               <div className="ipod-front-body">
                 <div className="flex h-full flex-col px-[14px] pb-[22px] pt-[20px]">
-                  <LcdBezel
-                    className="h-[264px] w-full shrink-0"
-                    flush={nowPlaying}
-                  >
-                    <IpodScreen className="h-full w-full" flush={nowPlaying} />
+                  <LcdBezel className="h-[264px] w-full shrink-0">
+                    <IpodScreen className="h-full w-full" />
                   </LcdBezel>
                   <div className="flex min-h-0 flex-1 items-center justify-center">
                     <div className="ipod-wheel-well p-[11px]">
